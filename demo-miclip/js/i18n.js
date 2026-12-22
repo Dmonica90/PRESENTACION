@@ -81,7 +81,7 @@ es: {
     bubble:'Recorre la calle: toca los <strong>3 puntos</strong> para descubrir dónde está la fricción al pagar… y dónde está nuestra oportunidad.',
     bubbleQ:'Ya viste el mapa completo. Una pregunta antes de continuar 👇',
     gtitle:'Bloque 1.2 · <span class="hl">Mapa de fricción</span>',
-    eyebrow:'Bloque 1.2 · Mapa de fricción', h:'¿Dónde duele pagar en México?',
+    eyebrow:'Bloque 1.2 · Mapa de fricción', h:'¿Dónde se complica pagar en México?',
     hint:'> Explora los 3 puntos del mapa_', hintDone:'> Mapa completo. Pregunta desbloqueada_',
     fr:'Fricción', op:'Oportunidad',
     spots:[
@@ -232,10 +232,10 @@ en: {
     hubNote:{ cn:'🇨🇳 From China: digital wallets are part of daily life there. In Mexico, the challenge is to beat cash.', ar:'🇦🇷 From Argentina: digital wallets are used every day there. In Mexico, the challenge is to beat cash.' }
   },
   friction: {
-    bubble:'Walk down the street: tap the <strong>3 points</strong> to discover where paying hurts… and where our opportunity is.',
+    bubble:'Walk down the street: tap the <strong>3 points</strong> to discover where paying gets complicated… and where our opportunity is.',
     bubbleQ:'You have seen the whole map. One question before you continue 👇',
     gtitle:'Block 1.2 · <span class="hl">Friction map</span>',
-    eyebrow:'Block 1.2 · Friction map', h:'Where does paying hurt in Mexico?',
+    eyebrow:'Block 1.2 · Friction map', h:'Where is paying harder in Mexico?',
     hint:'> Explore the 3 points on the map_', hintDone:'> Map complete. Question unlocked_',
     fr:'Friction', op:'Opportunity',
     spots:[
