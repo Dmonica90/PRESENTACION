@@ -1,0 +1,206 @@
+/* Tokens del Clip Design System (copiados sin cambios de tokens/*.css) */
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/poppins-400-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/poppins-500-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/poppins-600-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/poppins-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url(../assets/fonts/poppins-800-latin.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/Inter-Regular.ttf) format('truetype')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600 700;font-display:swap;src:url(../assets/fonts/Inter-SemiBold.ttf) format('truetype')}
+:root{
+/* ── Web palette (clip.mx) — PRIMARY ────────────────────── */
+--web-orange:#FC4C02;        /* Vermilion — primary on clip.mx */
+--web-orange-light:#FF742A;  /* Burning Orange — hover / gradient light end */
+--web-orange-deep:#7D2800;   /* Red Beech — deep accent, text on peach */
+--web-peach:#FFBFA4;         /* Wax Flower — soft section fills */
+--web-peach-50:#FFF4EE;      /* lightest warm section background */
+--web-white:#FFFFFF;         /* main page background */
+--web-ink:#0D0D0D;           /* headings on white */
+--web-gradient:linear-gradient(146.24deg,var(--web-orange) 0%,var(--web-orange-light) 100%); 
+--web-gradient-deep:linear-gradient(146.24deg,var(--web-orange-deep) 0%,var(--web-orange) 100%); 
+
+/* ── Brand core ─────────────────────────────────────────── */
+--clip-orange:#fc4c02;        /* primary brand orange, from the product CSS */
+--clip-pink:#ce0058;          /* brand magenta, the gradient's dark end */
+--clip-orange-press:#e04302;  /* hand-darkened orange for press states */
+--clip-pink-press:#b3004c;
+
+/* ── Extended brand palette ─────────────────────────────── */
+--clip-blue:#7DA1C4;
+--clip-amber:#FFA12C;
+--clip-sand:#EDC8A3;
+--clip-grey:#63666A;
+--clip-black:#0D0D0D;
+--clip-white:#FFFFFF;
+
+/* Brand gradient — the single most recognizable Clip device.
+   Angle is 146.24deg verbatim from the product stylesheet. */
+--clip-gradient:var(--web-gradient); 
+--clip-gradient-pink:linear-gradient(146.24deg,var(--clip-pink) 0%,var(--clip-orange) 100%);  /* Learning / e-learning gradient */
+--clip-gradient-reverse:linear-gradient(146.24deg,var(--clip-orange) 0%,var(--clip-pink) 100%); 
+--clip-gradient-h:linear-gradient(90deg,var(--clip-pink) 0%,var(--clip-orange) 100%); 
+
+/* ── Brand tints (warm surfaces) ─────────────────────────── */
+--orange-50:#fff7ed;--orange-100:#ffedd5;--orange-200:#fed7aa;--orange-300:#fdba74;--orange-400:#fb923c;
+--pink-50:#fdf2f8;--pink-100:#fce7f3;--pink-200:#fbcfe8;--pink-300:#f9a8d4;--pink-400:#f472b6;
+
+/* ── Neutrals (slate ramp, as used across the product) ──── */
+--slate-50:#f8fafc;--slate-100:#f1f5f9;--slate-200:#e2e8f0;--slate-300:#cbd5e1;--slate-400:#94a3b8;
+--slate-500:#64748b;--slate-600:#475569;--slate-700:#334155;--slate-800:#1e293b;--slate-900:#0f172a;
+--white:#ffffff;
+
+/* ── Semantic / feedback ────────────────────────────────── */
+--success:#22c55e;--success-strong:#10b981;--success-bright:#4ade80;--success-bg:#ecfdf5;
+--danger:#ef4444;--danger-bg:#fef2f2;
+--warning:#fcb402;--warning-soft:#fde047;--warning-ink:#ca8a04;--warning-bg:#fefce8;
+--info:#38bdf8;
+
+/* ── Semantic aliases (use these in components) ─────────── */
+--bg-page:var(--web-white);
+--bg-page-alt:var(--web-peach-50);
+--bg-section-warm:var(--web-peach-50);
+--bg-section-peach:var(--web-peach);
+--bg-section-brand:var(--web-orange);
+--surface-card:var(--white);
+--surface-sunken:var(--slate-50);
+--surface-inverse:var(--slate-900);
+--surface-brand:var(--clip-gradient);
+--surface-brand-soft:var(--web-peach-50);
+--surface-brand-soft-alt:var(--pink-50);
+
+--text-heading:var(--web-ink);
+--text-body:var(--slate-700);
+--text-muted:var(--slate-500);
+--text-faint:var(--slate-400);
+--text-on-brand:var(--white);
+--text-on-inverse:var(--white);
+--text-on-inverse-muted:var(--slate-300);
+--text-brand:var(--clip-orange);
+--text-brand-alt:var(--clip-pink);
+--text-link:var(--clip-orange);
+--text-link-hover:var(--web-orange-deep);
+
+--border-subtle:var(--slate-100);
+--border-default:var(--slate-200);
+--border-strong:var(--slate-300);
+--border-brand:var(--clip-orange);
+--border-brand-soft:var(--orange-200);
+--border-brand-soft-alt:var(--pink-200);
+--border-inverse:var(--slate-700);
+
+--focus-ring:rgba(252,76,2,0.35);
+--focus-ring-on-brand:rgba(255,255,255,0.5);
+
+/* Grid / dot textures used on dark panels */
+--texture-dots:radial-gradient(rgba(255,255,255,0.12) 1px,transparent 1px); 
+--texture-dots-size:22px 22px; 
+--texture-grid:linear-gradient(rgba(34,197,94,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(34,197,94,0.07) 1px,transparent 1px); 
+--texture-grid-size:28px 28px; 
+}
+:root{
+/* Families. Poppins is the display/UI face shipped with the Clip
+   e-learning product; Inter is the supplied text face. */
+--font-display:'Poppins','Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+--font-sans:'Inter','Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+--font-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
+
+/* Weights — the brand leans heavy: 700/800 for anything structural. */
+--fw-thin:100; --fw-light:300; --fw-regular:400; --fw-medium:500; --fw-semibold:600; --fw-bold:700; --fw-extrabold:800; --fw-black:900; 
+
+/* Scale (rem, 16px root) */
+--fs-2xs:0.6875rem;  /* 11px  micro labels */
+--fs-xs:0.75rem;     /* 12px  eyebrow, chips, captions */
+--fs-sm:0.875rem;    /* 14px  supporting copy */
+--fs-base:1rem;      /* 16px  body */
+--fs-lg:1.125rem;    /* 18px  lead body, buttons */
+--fs-xl:1.25rem;     /* 20px  card title */
+--fs-2xl:1.5rem;     /* 24px  screen title */
+--fs-3xl:1.875rem;   /* 30px  section title */
+--fs-4xl:2.25rem;    /* 36px  hero / big number */
+--fs-5xl:3rem;       /* 48px  slide title */
+--fs-6xl:3.75rem;    /* 60px  slide hero */
+--fs-7xl:4.5rem;     /* 72px  cover statement */
+
+--lh-tight:1.1; --lh-snug:1.25; --lh-normal:1.45; --lh-relaxed:1.6; 
+--ls-tighter:-0.03em; --ls-tight:-0.015em; --ls-normal:0; --ls-wide:0.04em; --ls-widest:0.14em; 
+
+/* Semantic roles */
+--text-display:var(--fw-extrabold) var(--fs-5xl)/var(--lh-tight) var(--font-display); 
+--text-title:var(--fw-extrabold) var(--fs-2xl)/var(--lh-snug) var(--font-display); 
+--text-cardtitle:var(--fw-bold) var(--fs-xl)/var(--lh-snug) var(--font-display); 
+--text-lead:var(--fw-regular) var(--fs-lg)/var(--lh-normal) var(--font-sans); 
+--text-copy:var(--fw-regular) var(--fs-base)/var(--lh-normal) var(--font-sans); 
+--text-small:var(--fw-regular) var(--fs-sm)/var(--lh-normal) var(--font-sans); 
+--text-button:var(--fw-bold) var(--fs-lg)/1 var(--font-display); 
+--text-eyebrow:var(--fw-bold) var(--fs-xs)/1 var(--font-display); 
+}
+:root{
+/* 4px base step — the whole product is laid out on it. */
+--space-0:0;--space-1:0.25rem;--space-2:0.5rem;--space-3:0.75rem;--space-4:1rem;--space-5:1.25rem;
+--space-6:1.5rem;--space-7:1.75rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--space-20:5rem;--space-24:6rem;
+
+/* Component paddings observed in the product */
+--pad-card:2rem;           /* p-8 on card bodies */
+--pad-card-lg:2.5rem;      /* md:p-10 */
+--pad-chip:0.75rem;        /* p-3 chips */
+--pad-btn-y:1rem; --pad-btn-x:3rem;    /* py-4 px-12 pill buttons */
+
+/* Content widths (max-w-* used per screen size) */
+--w-sm:28rem; --w-md:32rem; --w-lg:48rem; --w-xl:64rem; --w-2xl:72rem; --w-3xl:80rem; 
+
+/* Gaps */
+--gap-tight:0.75rem; --gap-default:1rem; --gap-loose:1.5rem; --gap-section:2rem; 
+}
+:root{
+--radius-xs:0.375rem;   /* 6px */
+--radius-sm:0.5rem;     /* 8px */
+--radius-md:0.75rem;    /* 12px — chips, small cards */
+--radius-lg:1rem;       /* 16px — inner panels, inputs */
+--radius-xl:1.5rem;     /* 24px — the signature card radius */
+--radius-2xl:2rem;      /* 32px — hero panels */
+--radius-pill:9999px;   /* buttons, badges, avatars */
+--radius-card:var(--radius-xl);
+--radius-control:var(--radius-lg);
+}
+:root{
+--shadow-xs:0 1px 2px 0 rgba(15,23,42,0.05);
+--shadow-sm:0 1px 3px 0 rgba(15,23,42,0.1),0 1px 2px -1px rgba(15,23,42,0.1);
+--shadow-md:0 4px 6px -1px rgba(15,23,42,0.1),0 2px 4px -2px rgba(15,23,42,0.1);
+--shadow-lg:0 10px 15px -3px rgba(15,23,42,0.1),0 4px 6px -4px rgba(15,23,42,0.1);
+--shadow-xl:0 20px 25px -5px rgba(15,23,42,0.1),0 8px 10px -6px rgba(15,23,42,0.1);
+--shadow-2xl:0 25px 50px -12px rgba(15,23,42,0.25);
+--shadow-inner:inset 0 2px 4px 0 rgba(15,23,42,0.05);
+
+/* Brand glow — the hover signature on primary buttons */
+--shadow-brand:0 10px 25px rgba(252,76,2,0.35);
+--shadow-brand-soft:0 6px 16px rgba(252,76,2,0.18);
+--shadow-brand-strong:0 18px 35px rgba(206,0,88,0.3);
+--glow-success:0 0 25px rgba(34,197,94,0.8);
+--glow-warning:0 0 30px rgba(252,180,2,0.9);
+
+/* Ring helpers */
+--ring-brand:0 0 0 3px var(--focus-ring);
+--ring-success:inset 0 0 0 4px var(--success);
+}
+:root{
+--dur-instant:120ms; 
+--dur-fast:150ms; 
+--dur-base:200ms;    /* the default on interactive elements */
+--dur-slow:250ms; 
+--dur-screen:450ms;  /* screen-to-screen fade */
+--dur-pulse:1600ms;  /* attention pulses */
+--dur-float:4000ms;  /* avatar / hero float loop */
+
+--ease-standard:ease; 
+--ease-out:cubic-bezier(0.16,1,0.3,1); 
+--ease-in-out:ease-in-out; 
+
+--transition-control:all var(--dur-base) var(--ease-standard); 
+--lift-hover:translateY(-2px); 
+--press-scale:0.97; 
+}
+@keyframes clip-screen-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes clip-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes clip-pulse{0%,100%{box-shadow:0 0 0 0 rgba(252,76,2,0.6)}50%{box-shadow:0 0 0 12px rgba(252,76,2,0)}}
+@keyframes clip-blink-soft{0%,100%{opacity:1}50%{opacity:0.45}}
+@keyframes clip-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+@keyframes clip-bump{50%{transform:scale(1.25)}}
