@@ -27,7 +27,7 @@ Tiene toggle ES/EN, sonido opcional, botón **← Regresar** en cada pantalla de
 - **Performance China:** reemplazar `[INSERTAR AQUÍ EL CONTENIDO OFICIAL DE PERFORMANCE PARA CHINA]`.
 - **Contexto México (China / Argentina):** sale del curso *Live it México* (ver `docs/contexto-mexico-video.md`). Confirmar que se puede usar y la cifra de comercios Clip (780K en el curso vs 800,000 en la ruta MX).
 - **Videos de YouTube:** se ven grandes, con botón "Ver en pantalla completa". "Clip | Hecho en México" (Secretaría de Economía) y "Ruta Clip del Taco" (canal de Clip). Son públicos y se ven en un reproductor embebido sin cookies; confirmar que se pueden usar en el onboarding.
-- **Capturas de Mi Clip** (`assets/product/`): validar la autorización y que no muestren datos personales reales.
+- **Capturas de Mi Clip** (`assets/product/`): validar la autorización y que no muestren datos personales reales. Las pantallas nuevas (home «Hola, Maggy», `feat_*` de pagar sin contacto, depositar, tarjetas, recarga y servicios, y la Nueva venta del Merchant) vienen de las pantallas actualizadas de la app; aparecen al tocar cada punto de «Recorre la app».
 - **Fotos** (`assets/photos/`): vienen de clip.mx, de las miniaturas de los videos de YouTube y de recortes del curso *Live it México* (los 4 perfiles). Confirmar que se pueden usar en el onboarding.
 - **Estación 2 ampliada (CN / AR):** cifras 800,000 y 6 millones, tasa 1.99% + IVA, Bono $100 y la promoción «Clipea y Gana» vienen del curso Innovation Lab; confirmar que sigan vigentes. Las fichas de cada función de la app son texto nuevo.
 - **Ilustraciones** (`assets/scenes/`): escenas y personajes generados con IA en Canva. Validar el estilo y su uso.

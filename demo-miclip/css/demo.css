@@ -861,11 +861,23 @@ strong{font-weight:700;color:var(--text-heading)}
 .x-c li::before{color:var(--clip-pink,#ce0058)} .x-m li::before{color:var(--clip-orange)}
 .x-note{text-align:center;color:var(--text-muted);font-size:var(--fs-sm);margin-top:var(--space-5)}
 .x-app{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:var(--space-8);align-items:start;margin-top:var(--space-6)}
-.x-shot{position:relative}
-.x-shot img{width:100%;display:block}
-.x-spot{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--clip-orange);color:#fff;font:800 var(--fs-sm)/1 var(--font-display);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(252,76,2,.6);animation:x-pulse 1.6s infinite;border:3px solid #fff}
-.x-spot.seen{background:#22c55e;animation:none}
-.x-spot.on{outline:4px solid rgba(252,76,2,.4);transform:translate(-50%,-50%) scale(1.15)}
+.x-shot{background:var(--slate-900,#0f172a);border-radius:44px;padding:11px;box-shadow:0 24px 48px rgba(15,23,42,.3)}
+.x-shot-in{position:relative}
+.x-shot-in>img{width:100%;display:block;border-radius:34px}
+.x-eco-phone{width:96px;flex-shrink:0;border-radius:18px;padding:5px}
+.x-eco-phone .phone-screen{border-radius:14px}
+.x-spot{position:absolute;transform:translate(-50%,-50%);border-radius:999px;background:transparent;border:3px solid var(--clip-orange);padding:0;cursor:pointer;animation:x-ring 1.6s infinite}
+.x-spot>span{position:absolute;top:-9px;right:-9px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--clip-orange);color:#fff;font:800 11px/20px var(--font-display);text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.x-spot:not(.wide){aspect-ratio:1;height:auto!important}
+.x-spot.wide{border-radius:18px}
+.x-spot.seen{border-color:#22c55e;animation:none}
+.x-spot.seen>span{background:#22c55e}
+.x-spot.on{border-width:4px;box-shadow:0 0 0 4px rgba(252,76,2,.25)}
+.x-spot.seen.on{box-shadow:0 0 0 4px rgba(34,197,94,.3)}
+.x-spot:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@keyframes x-ring{0%{box-shadow:0 0 0 0 rgba(252,76,2,.55)}100%{box-shadow:0 0 0 12px rgba(252,76,2,0)}}
+.x-info-shots{display:flex;gap:12px;margin-top:var(--space-4);flex-wrap:wrap}
+.x-info-shots .phone.mini{width:150px}
 @keyframes x-pulse{0%{box-shadow:0 0 0 0 rgba(252,76,2,.6)}100%{box-shadow:0 0 0 16px rgba(252,76,2,0)}}
 .x-count{font:800 var(--fs-xl)/1 var(--font-display);color:var(--clip-orange)}
 .x-info{display:flex;gap:14px;margin-top:var(--space-5);padding:var(--space-5);border-radius:18px;background:var(--orange-50);border:2px solid #fed7aa;animation:clip-pop .3s ease both}
