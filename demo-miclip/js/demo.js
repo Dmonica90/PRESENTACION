@@ -14,6 +14,7 @@
       fly: { n: 0, err: false }, mxq: { i: 0, ans: [] },
       cls: { placed: {}, sel: null, tried: {} }, dil: { i: 0, ans: [] },
       tour: { seen: [], open: null, pay: -1 }, mis: { i: 0, tries: [], solved: [] }, store: { open: null, solved: [], tries: {} },
+      xapp: { seen: [], open: null }, xflow: { tab: 0, i: [0, 0], end: [false, false], done: false }, xcob: { sel: null, placed: {}, tried: {} }, xcirc: { step: 0, err: null },
       who: { i: 0, ans: [] }, ev: { i: 0, ans: [] }, gm: {}, perf: { show: false }, plan: { on: [] } };
   }
   function fresh() {
@@ -38,10 +39,12 @@
   /* Pasos de cada estación (L1 se adapta al Hub) */
   function steps(st) {
     if (st === 0) return S.hub === 'mx' ? ['mxIntro', 'mxStats', 'mxQuiz', 'flywheel', 'debrief'] : ['intro', 'mxData', 'mxClip', 'myth', 'friction', 'flywheel', 'debrief'];
-    if (st === 1) return ['l2Value', 'l2Sort', 'l2Dil', 'debrief'];
+    if (st === 1) return ext() ? ['l2Value', 'l2Eco', 'l2App', 'l2Flow', 'l2Cobro', 'l2Bono', 'l2Sort', 'l2Dil', 'debrief'] : ['l2Value', 'l2Sort', 'l2Dil', 'debrief'];
     if (st === 2) return ['l3Store', 'debrief'];
     return ['l4Case', 'l4Perf', 'l4Launch', 'l4Plan'];
   }
+  /* China y Argentina recorren el producto completo del Innovation Lab en la Estación 2 */
+  function ext() { return S.hub === 'cn' || S.hub === 'ar'; }
   function cur() { return S.screen === 'st' ? steps(S.st)[S.step] : S.screen; }
   function go(screen) { S.screen = screen; save(); render(); window.scrollTo(0, 0); }
   function enter(st) { S.st = st; S.step = 0; S.replay = !!S.stamps[st]; S.b = blocks(); go('st'); }
@@ -246,7 +249,7 @@
     }).join('');
     var rows = t.stations.map(function (s, i) {
       var done = S.stamps[i] && hold !== i, isRec = i === rec;
-      var dur = i === 0 && S.hub === 'mx' ? 4 : s.dur;
+      var dur = i === 0 && S.hub === 'mx' ? 4 : i === 1 && ext() ? 14 : s.dur;
       var badge = done ? '<span class="stn-badge b-done">✔ ' + m.done + '</span>' : isRec ? '<span class="stn-badge b-play">● ' + m.rec + '</span>' : '<span class="stn-badge b-open">' + m.play + '</span>';
       var prio = i === 3 && S.hub === 'cn' ? '<span class="stn-badge b-prio">★ ' + t.passport.prio + '</span>' : '';
       return '<button class="stn-row' + (done ? ' done' : '') + (isRec ? ' rec' : '') + '" id="row-' + i + '" data-station="' + i + '">' +
@@ -425,8 +428,114 @@
     return stage(guide('front_happy', t.vBubble, t.gtitle), card(t.vEyebrow, t.vH,
       '<div class="value"><img src="' + A + 'logos/logo_mi_clip.png" alt="Mi Clip"><p>' + t.value + '</p></div>' +
       '<div class="value-pills"><span><img src="' + icon('nfc_tap') + '" alt="">' + (S.lang === 'es' ? 'Pagar' : 'Pay') + '</span><span><img src="' + icon('cartera') + '" alt="">' + (S.lang === 'es' ? 'Transferir' : 'Transfer') + '</span><span><img src="' + icon('calendario') + '" alt="">' + (S.lang === 'es' ? 'Recargas' : 'Top-ups') + '</span><span><img src="' + icon('ticket') + '" alt="">' + (S.lang === 'es' ? 'Servicios' : 'Bills') + '</span></div>' +
-      foot(t.vCta)), true);
+      (ext() ? xValue() : '') +
+      foot(ext() ? L().l2x.vCta : t.vCta)), true);
   };
+  /* ═══ Estación 2 ampliada (CN / AR): producto completo del Innovation Lab ═══ */
+  var XSPOT = [[50, 30], [23, 40], [41, 40], [59, 40], [77, 40], [36, 74], [50, 88], [80, 90]];
+  var XFLOW = [['consumer_1_home', 'consumer_2_pagar', 'consumer_3_escanear', 'consumer_4_metodo', 'consumer_5_exitoso'],
+    ['merchant_1_home', 'merchant_2_cobrar', 'merchant_3_monto', 'merchant_4_opciones', 'merchant_5_qr', 'merchant_6_completo']];
+  var XORDER = [2, 0, 1];
+  function xValue() {
+    var x = L().l2x, pi = ['tienda', 'cartera', 'qr', 'nfc_tap'];
+    return '<p class="x-what">' + x.whatIs + '</p>' +
+      '<div class="x-pills">' + x.pills.map(function (p, i) { return '<span class="' + (i % 2 ? 'c' : 'm') + '"><img src="' + icon(pi[i]) + '" alt="">' + p + '</span>'; }).join('') + '</div>' +
+      '<div class="x-stats">' + x.stats.map(function (s) { return '<div><b>' + s[0] + '</b><small>' + s[1] + '</small></div>'; }).join('') + '</div>';
+  }
+  function xSrc() { return '<p class="src">' + L().l2x.src + '</p>'; }
+  V.l2Eco = function () {
+    var t = L().l2, x = L().l2x;
+    function panel(side, logo, img, title, desc, items) {
+      return '<div class="x-eco x-' + side + '"><div class="x-eco-h"><img class="x-logo" src="' + A + 'logos/' + logo + '" alt=""><b>' + title + '</b></div>' +
+        '<div class="x-eco-b"><img class="x-eco-img" src="' + img + '" alt=""><div><p>' + desc + '</p><ul>' + items.map(function (it) { return '<li>' + it + '</li>'; }).join('') + '</ul></div></div></div>';
+    }
+    return stage(guide('side_question', x.eBubble, t.gtitle), card(x.eEyebrow, x.eH,
+      '<div class="x-eco-row">' + panel('c', 'logo_mi_clip.png', shot('app_home'), x.cTitle, x.cDesc, x.cItems) +
+      panel('m', 'logo_clip_principal.png', A + 'product/terminal_clip_total_2_front.webp', x.mTitle, x.mDesc, x.mItems) + '</div>' +
+      '<p class="x-note">' + x.eNote + '</p>' +
+      '<div class="x-stats dark">' + x.eStats.map(function (s) { return '<div><small class="lbl">' + s[0] + '</small><b>' + s[1] + (s[2] ? ' <i>' + s[2] + '</i>' : '') + '</b><small>' + s[3] + '</small></div>'; }).join('') + '</div>' +
+      xSrc() + foot(x.eCta)), 'x');
+  };
+  V.l2App = function () {
+    var t = L().l2, x = L().l2x, X = S.b.xapp, done = X.seen.length === XSPOT.length;
+    var spots = XSPOT.map(function (p, i) {
+      var seen = X.seen.indexOf(i) > -1;
+      return '<button class="x-spot' + (seen ? ' seen' : '') + (X.open === i ? ' on' : '') + '" style="left:' + p[0] + '%;top:' + p[1] + '%" data-xspot="' + i + '" aria-label="' + x.spots[i][0] + '"><span>' + (seen ? '✔' : i + 1) + '</span></button>';
+    }).join('');
+    var info = X.open === null ? '<p class="term dark">' + x.aHint + '</p>' :
+      '<div class="x-info"><span class="x-num">' + (X.open + 1) + '</span><div><b>' + x.spots[X.open][0] + '</b><p>' + x.spots[X.open][1] + '</p></div></div>';
+    var list = '<ul class="x-found">' + x.spots.map(function (s, i) { return '<li class="' + (X.seen.indexOf(i) > -1 ? 'ok' : '') + '">' + (X.seen.indexOf(i) > -1 ? '✔ ' + s[0] : '· · ·') + '</li>'; }).join('') + '</ul>';
+    return stage(guide(done ? 'side_gino' : 'side_question', done ? x.aDone : x.aBubble, t.gtitle), card(x.aEyebrow, x.aH,
+      '<div class="x-app"><div class="x-shot"><img src="' + shot('app_home') + '" alt="Mi Clip">' + spots + '</div>' +
+      '<div class="x-side"><p class="x-count">' + x.aFound.replace('{n}', X.seen.length).replace('{t}', XSPOT.length) + '</p>' + info + list + '</div></div>' +
+      xSrc() + (done ? foot(x.aCta) : '')), 'x');
+  };
+  V.l2Flow = function () {
+    var t = L().l2, x = L().l2x, F = S.b.xflow, k = F.tab, i = F.i[k], steps = x.flows[k], st = steps[i];
+    var tabs = '<div class="x-tabs">' + x.tabs.map(function (tb, n) { return '<button class="x-tab' + (n === k ? ' on' : '') + (F.end[n] ? ' ok' : '') + '" data-xtab="' + n + '">' + (F.end[n] ? '✔ ' : '') + tb + '</button>'; }).join('') + '</div>';
+    var chips = '<div class="x-chips">' + steps.map(function (s, n) { return '<button class="x-chip' + (n === i ? ' on' : '') + '" data-xdot="' + n + '">' + s[0] + '</button>'; }).join('') + '</div>';
+    return stage(guide(F.done ? 'side_gino' : 'front_normal', F.done ? x.fDone : x.fBubble, t.gtitle), card(x.fEyebrow, x.fH,
+      tabs + '<div class="x-flow x-' + (k ? 'm' : 'c') + '"><div class="x-phone"><img src="' + shot(XFLOW[k][i]) + '" alt="' + st[0] + '"></div>' +
+      '<div class="x-flow-txt"><p class="eyebrow">' + x.stepOf.replace('{i}', i + 1).replace('{n}', steps.length) + '</p><h3>' + st[0] + '</h3><p class="lead">' + st[1] + '</p>' + chips +
+      '<div class="x-nav"><button class="btn btn-ghost" data-xmove="-1"' + (i === 0 ? ' disabled' : '') + '>' + x.back + '</button><button class="btn btn-primary" data-xmove="1"' + (i === steps.length - 1 ? ' disabled' : '') + '>' + x.fwd + '</button></div></div></div>' +
+      (F.done ? foot(x.fCta) : '<p class="term dark">' + x.fNeed + '</p>')), 'x');
+  };
+  V.l2Cobro = function () {
+    var t = L().l2, x = L().l2x, K = S.b.xcob, done = Object.keys(K.placed).length === 3;
+    var tray = XORDER.map(function (w) { return K.placed[w] !== undefined ? '' : '<button class="chip chip-light x-flowchip" data-xk="' + w + '" aria-pressed="' + (K.sel === w) + '">' + x.ways[w][2] + '</button>'; }).join('');
+    var cards = x.ways.map(function (w, n) {
+      var ok = K.placed[n] !== undefined;
+      return '<button class="x-way' + (ok ? ' ok' : '') + (K.sel !== null && !ok ? ' armed' : '') + '" data-xw="' + n + '" id="x-way-' + n + '"><img src="' + icon(w[3]) + '" alt=""><b>' + w[0] + '</b><p>' + w[1] + '</p>' +
+        (ok ? '<code>' + w[2] + '</code>' : '') + '</button>';
+    }).join('');
+    return stage(guide(done ? 'side_gino' : 'front_normal', done ? x.kDone : x.kBubble, t.gtitle), card(x.kEyebrow, x.kH,
+      (done ? '' : '<div class="tray">' + tray + '</div>') + '<div class="x-ways">' + cards + '</div><div id="err-x" aria-live="assertive"></div>' +
+      (done ? foot(x.kCta) : '<p class="term dark">' + (K.sel === null ? x.kPick : x.kArm) + '</p>')), 'x');
+  };
+  V.l2Bono = function () {
+    var t = L().l2, x = L().l2x, Cc = S.b.xcirc, done = Cc.step === 3;
+    var steps = '<div class="x-bsteps">' + x.bSteps.map(function (s, n) { return '<div class="x-bstep' + (n === 2 ? ' reward' : '') + '"><span class="x-num">' + (n + 1) + '</span><img src="' + icon(s[2]) + '" alt=""><b>' + s[0] + '</b><small>' + s[1] + '</small></div>'; }).join('<span class="x-arrow">➜</span>') + '</div>';
+    var nodeIc = ['billete', 'calendario', 'trofeo'];
+    var nodes = x.nodes.map(function (nm, n) {
+      var cls = n < Cc.step ? 'done' : n === Cc.step ? 'pulse' : '';
+      if (Cc.err === n) cls += ' err';
+      return '<button class="x-node ' + cls + '" data-xnode="' + n + '" id="x-node-' + n + '"><span class="x-node-c"><img src="' + icon(nodeIc[n]) + '" alt=""><i>' + (n + 1) + '</i></span><b>' + nm + '</b></button>';
+    }).join('');
+    var lines = '<svg class="x-lines" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="xg" x1="0" x2="1"><stop offset="0" stop-color="#ce0058"/><stop offset="1" stop-color="#fc4c02"/></linearGradient></defs>' +
+      (Cc.step >= 2 ? '<line x1="20" y1="20" x2="50" y2="20"/>' : '') + (Cc.step >= 3 ? '<line x1="50" y1="20" x2="80" y2="20"/>' : '') + '</svg>';
+    return stage(guide(done ? 'side_gino' : 'side_happy', done ? x.bDone : x.bBubble, t.gtitle), card(x.bEyebrow, x.bH,
+      steps + '<p class="x-note">' + x.bNote + '</p>' +
+      '<h3 class="x-ch">' + x.cH + '</h3><p class="lead">' + x.cInstr + '</p>' +
+      '<div class="x-circuit">' + lines + nodes + '<p class="x-term">' + (done ? x.cOn : x.cOff) + '</p></div>' +
+      xSrc() + (done ? foot(x.bCta) : '')), 'x');
+  };
+  function xAct(d, b) {
+    if (d.xspot !== undefined) { var X = S.b.xapp, i = +d.xspot; X.open = i; if (X.seen.indexOf(i) < 0) { X.seen.push(i); if (X.seen.length === XSPOT.length) { award(true, false); } else sfx.click(); } save(); render(); bump(); return true; }
+    if (d.xtab !== undefined) { S.b.xflow.tab = +d.xtab; sfx.click(); save(); render(); return true; }
+    if (d.xmove !== undefined || d.xdot !== undefined) {
+      var F = S.b.xflow, k = F.tab, n = XFLOW[k].length;
+      F.i[k] = d.xdot !== undefined ? +d.xdot : Math.max(0, Math.min(n - 1, F.i[k] + +d.xmove));
+      if (F.i[k] === n - 1 && !F.end[k]) { F.end[k] = true; if (!F.end[1 - k]) { F.tab = 1 - k; F.i[1 - k] = F.i[1 - k] || 0; } }
+      if (F.end[0] && F.end[1] && !F.done) { F.done = true; award(true, false); } else sfx.click();
+      save(); render(); bump(); return true;
+    }
+    if (d.xk !== undefined) { var K = S.b.xcob; K.sel = K.sel === +d.xk ? null : +d.xk; sfx.click(); render(); return true; }
+    if (d.xw !== undefined) {
+      var K2 = S.b.xcob, w = +d.xw; if (K2.sel === null || K2.placed[w] !== undefined) return true;
+      var ok = K2.sel === w, first = !K2.tried[K2.sel]; K2.tried[K2.sel] = true;
+      award(ok, first);
+      if (ok) { K2.placed[w] = true; K2.sel = null; render(); }
+      else { K2.sel = null; render(); shake(document.getElementById('x-way-' + w)); var e = document.getElementById('err-x'); if (e) e.innerHTML = '<div class="fb ko" style="margin-top:var(--space-4)"><b>✕</b><span>' + L().l2x.kErr + '</span></div>'; }
+      bump(); return true;
+    }
+    if (d.xnode !== undefined) {
+      var Cc = S.b.xcirc, n2 = +d.xnode; if (Cc.step === 3) return true;
+      if (n2 === Cc.step) { Cc.step++; Cc.err = null; if (Cc.step > 1) award(true, false); else sfx.click(); save(); render(); }
+      else if (n2 > Cc.step) { Cc.err = n2; award(false, false); render(); shake(document.getElementById('x-node-' + n2)); Cc.err = null; }
+      bump(); return true;
+    }
+    return false;
+  }
   V.l2Sort = function () {
     var t = L().l2, C = S.b.cls, done = Object.keys(C.placed).length === t.items.length;
     var tray = t.items.map(function (it, i) {
@@ -438,7 +547,7 @@
       return '<button class="partner light side-' + id + (C.sel !== null ? ' armed' : '') + '" data-drop="cls" data-side="' + id + '" id="drop-cls-' + id + '"' + (C.sel === null ? ' aria-disabled="true"' : '') + '>' +
         '<h4><img src="' + icon(img) + '" alt=""><span>' + title + '</span></h4>' + placed + '</button>';
     }
-    return stage(guide(done ? 'side_gino' : 'side_question', done ? t.sDone : t.sBubble, t.gtitle), card(t.sEyebrow, t.sH,
+    return stage(guide(done ? 'side_gino' : 'side_question', done ? t.sDone : t.sBubble, t.gtitle), card(ext() ? t.sEyebrow.replace('2.1', '2.6') : t.sEyebrow, t.sH,
       '<p class="lead">' + t.sInstr + '</p>' +
       (done ? '' : '<div class="tray">' + tray + '</div>') +
       '<div class="partners">' + col('c', t.cons, 'cartera') + col('m', t.merch, 'tienda') + '</div>' +
@@ -448,7 +557,7 @@
   V.l2Dil = function () {
     var t = L().l2, r = quiz('dil', t.dil, { cta: L().flywheel.cta, label: S.lang === 'es' ? 'Dilema' : 'Dilemma' });
     var vals = '<div class="values-row">' + t.values.map(function (v) { return '<span>' + v + '</span>'; }).join('') + '</div>';
-    return stage(guide(!r.answered ? 'side_duda' : r.right ? 'side_gino' : 'front_normal', t.dBubble, t.gtitle), card(t.dEyebrow, t.dH, vals + r.body), true);
+    return stage(guide(!r.answered ? 'side_duda' : r.right ? 'side_gino' : 'front_normal', t.dBubble, t.gtitle), card(ext() ? t.dEyebrow.replace('2.2', '2.7') : t.dEyebrow, t.dH, vals + r.body), true);
   };
 
   /* ── Motor de escena con personajes (estilo Paper Trail) ──
@@ -743,6 +852,7 @@
     if (d.station !== undefined) { sfx.click(); enter(+d.station); return; }
     if ('next' in d) { sfx.click(); next(); return; }
     if (S.screen === 'st' && (d.npc !== undefined || d.gpick !== undefined || d.gact) && gameAct(d, b)) return;
+    if (S.screen === 'st' && S.st === 1 && xAct(d, b)) return;
     if (d.fw !== undefined) {
       var F1 = S.b.fly, k1 = +d.fw;
       if (k1 === F1.n) { F1.n++; F1.err = false; award(true, true); if (F1.n === 4) sfx.win(); } else { F1.err = true; award(false, true); var el = b; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
