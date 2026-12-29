@@ -717,3 +717,12 @@ strong{font-weight:700;color:var(--text-heading)}
   .shop-top{flex-wrap:wrap;gap:6px}.shop-top .dots{display:none}.shop-tag{font-size:10px;padding:5px 9px}.shop-top .step-count{font-size:var(--fs-xs)}
   .speech{font-size:var(--fs-base)}}
 .stn-row .pin-stamp{right:auto;left:-14px;top:-14px;width:54px;height:54px;opacity:.9}.stn-row .pin-stamp .stamp{font-size:6px}
+/* v3 · Sin contenedor blanco: el contenido usa todo el espacio */
+.stage .main{background:var(--white);padding:clamp(1.5rem,4vw,4rem) clamp(1.5rem,5vw,5rem)}
+.stage .main-in,.stage .main-in.wide{max-width:var(--w-2xl)}
+.stage .card{background:none;border:0;border-radius:0;box-shadow:none;padding:0;overflow:visible}
+.stage .card::before{display:none}
+.stage .card h2{font-size:clamp(1.9rem,3.4vw,2.8rem);margin:10px 0 var(--space-5)}
+.stage .card>.eyebrow{font-size:var(--fs-sm)}
+.stage .goals li{background:var(--white);border:0;border-bottom:1px solid var(--slate-200);border-radius:0;padding:18px 4px}
+.stage .goals{gap:0}
