@@ -2,7 +2,7 @@
    Mapa de itinerario no lineal: 4 estaciones (L1–L4 del Plan Maestro), cada una con sus bloques. */
 (function () {
   'use strict';
-  var KEY = 'pasaporteClipDemo.v3';
+  var KEY = 'pasaporteClipDemo.v4';
   var A = 'assets/';
   var face = function (n) { return A + 'mentor/' + n + '.png'; };
   var icon = function (n) { return A + 'icons/' + n + '.png'; };
@@ -630,7 +630,7 @@
       '<div class="g-clock"><b>' + times[Math.min(n, times.length - 1)] + '</b><span>' + gFill(T.hours, { n: hrs }) + '</span><div class="g-hrs">' + segs + '</div></div>' +
       '<div class="g-case"><span class="g-av" style="background-image:url(' + SC('npc_' + C.client + '.webp') + ')"></span><div><b>' + cName + '</b><small>' + gFill(T.caseN, { n: G.i + 1, t: N }) + ' · ' + place + '</small></div></div>' +
       '<div class="g-mentor"><img src="' + face(all ? 'side_gino' : solvedC ? 'front_happy' : 'side_question') + '" alt=""><p><span class="who">' + T.mentor + '</span>' + msg + '</p></div>' +
-      (G.log.length ? '<div class="g-log"><p class="eyebrow">' + T.log + '</p>' + G.log.slice(-4).map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div>' : '') +
+      (G.log.length ? '<div class="g-log"><p class="eyebrow">' + T.log + '</p>' + G.log.slice(-4).map(function (l) { return '<p>' + logLine(cfg, l) + '</p>'; }).join('') + '</div>' : '') +
       '</aside>';
     /* Barra de acciones */
     var canTool = talkedClient && !solvedC, canTravel = solvedC && nextC;
@@ -642,9 +642,20 @@
     var back = '<button class="back-btn" data-back>' + L().ui.prev + '</button>';
     var html = hud() + '<div class="game screen"><div class="game-in">' + back + '<p class="eyebrow">' + cfg.eyebrow + '</p><h2 class="g-h">' + cfg.h + '</h2>' +
       '<div class="g-main"><div class="g-scene" style="background-image:url(' + SC(C.scene) + ')"><span class="g-place">' + place + '</span>' + npcs + say + tool + nb + '</div>' + side + '</div>' + bar +
-      (all ? '<div class="g-done">' + (cfg.doneHtml || '') + foot(cfg.cta) + '</div>' : '') +
+      (all ? '<div class="g-done">' + (cfg.doneHtml || '') + '<div class="g-done-bar"><div><b>✔ ' + T.doneH + '</b><span>' + gFill(T.doneP, { n: notes.length }) + '</span></div><button class="btn btn-primary" data-next>' + cfg.cta + '</button></div></div>' : '') +
       '<p class="src">' + T.note + '</p></div></div>';
     return html;
+  }
+  /* La bitácora guarda datos y se escribe al pintar, en el idioma activo */
+  function logLine(cfg, l) {
+    var T = L().game;
+    if (typeof l !== 'object' || !l) return '';
+    if (l.t === 'open') return gFill(T.opened, { place: cfg.cases[l.cs].place });
+    if (l.t === 'travel') return '🧭 ' + gFill(T.traveled, { place: cfg.cases[l.cs].place });
+    if (l.t === 'ok') return '✔ ' + gFill(T.solvedLog, { who: npcName(cfg.cases[l.cs].client)[0] });
+    if (l.t === 'ko') return '✕ ' + T.wrongLog;
+    var pr = String(l.k).split(':'), cs = cfg.cases[+pr[0]], n = cs && cs.npcs[+pr[1]]; if (!n) return '';
+    return '<b>' + npcName(n.id)[0] + ':</b> ' + String(n.id === cs.client ? cs.q : n.line).replace(/<[^>]+>/g, '').slice(0, 90) + '…';
   }
   var TOOLICON = { phone: '📱', dir: '🗂️', agenda: '🗓️', msg: '✉️', reply: '💬' };
   function gameAct(d, b) {
@@ -654,22 +665,22 @@
       var j = +d.npc, it = list[j]; if (!it) return true;
       if (cfg.free) { G.i = it.cs; G.tool = false; }
       G.open = j; G.nb = false;
-      if (G.talked.indexOf(it.k) < 0) { G.talked.push(it.k); var nm = npcName(it.n.id)[0], cs = cfg.cases[it.cs]; G.log.push('<b>' + nm + ':</b> ' + String(it.n.id === cs.client ? cs.q : it.n.line).replace(/<[^>]+>/g, '').slice(0, 90) + '…'); if (G.log.length === 1) G.log.unshift(gFill(T.opened, { place: cs.place })); }
+      if (G.talked.indexOf(it.k) < 0) { G.talked.push(it.k); var nm = npcName(it.n.id)[0], cs = cfg.cases[it.cs]; if (!G.log.length) G.log.push({ t: 'open', cs: it.cs }); G.log.push({ t: 'talk', k: it.k }); }
       sfx.click(); save(); render(); return true;
     }
     if (d.gpick !== undefined) {
       var C = cfg.cases[G.i], k = +d.gpick, tr = (G.tries[G.i] = G.tries[G.i] || []);
       if (tr.indexOf(k) > -1 || G.solved.indexOf(G.i) > -1) return true;
       tr.push(k);
-      if (k === C.c) { G.solved.push(G.i); award(true, tr.length === 1); G.log.push('✔ ' + gFill(T.solvedLog, { who: npcName(C.client)[0] })); if (G.solved.length === cfg.cases.length) sfx.win(); }
-      else { award(false, tr.length === 1); G.log.push('✕ ' + T.wrongLog); }
+      if (k === C.c) { G.solved.push(G.i); award(true, tr.length === 1); G.log.push({ t: 'ok', cs: G.i }); if (G.solved.length === cfg.cases.length) sfx.win(); }
+      else { award(false, tr.length === 1); G.log.push({ t: 'ko' }); }
       save(); render(); bump(); if (k !== C.c) shake(document.querySelector('.g-tool')); return true;
     }
     var a = d.gact; if (!a) return false;
     if (a === 'close') { G.open = null; G.tool = false; }
     else if (a === 'tool') { G.tool = true; G.open = null; G.nb = false; }
     else if (a === 'nb') { G.nb = !G.nb; G.tool = false; G.open = null; }
-    else if (a === 'travel') { G.i = Math.min(G.i + 1, cfg.cases.length - 1); G.open = null; G.tool = false; G.log.push('🧭 ' + gFill(T.traveled, { place: cfg.cases[G.i].place })); }
+    else if (a === 'travel') { G.i = Math.min(G.i + 1, cfg.cases.length - 1); G.open = null; G.tool = false; G.log.push({ t: 'travel', cs: G.i }); }
     else if (a === 'ask') {
       var nx = -1; list.some(function (it, j) { if (G.talked.indexOf(it.k) < 0 && !(cfg.free && G.solved.indexOf(it.cs) > -1)) { nx = j; return true; } return false; });
       if (nx > -1) return gameAct({ npc: nx }, b);
@@ -762,15 +773,25 @@
     document.title = (S.lang === 'es' ? 'Pasaporte CLIP · Onboarding Consumer Mi Clip' : 'CLIP Passport · Onboarding Consumer Mi Clip');
     document.body.classList.toggle('has-hud', ['cold', 'title', 'checkin'].indexOf(S.screen) < 0);
     var v = V[cur()] || V.title;
+    var vk = S.screen + '|' + S.st + '|' + S.step, same = vk === lastView; lastView = vk;
+    var had = same ? ['.g-say', '.g-tool', '.x-info', '.fb'].filter(function (q) { return root.querySelector(q); }) : [];
     root.innerHTML = topbar() + v();
+    if (same) {
+      root.querySelectorAll('.screen').forEach(function (e) { e.classList.add('still'); });
+      ['.g-say', '.g-tool', '.x-info', '.fb'].forEach(function (q) { if (had.indexOf(q) < 0) root.querySelectorAll(q).forEach(function (e) { e.classList.add('fresh'); }); });
+    }
+    /* las animaciones continuas siguen su fase en lugar de reiniciarse en cada clic */
+    var ph = Date.now();
+    root.querySelectorAll('.npc img').forEach(function (e) { e.style.animationDelay = '-' + (ph % 3200) + 'ms'; });
+    root.querySelectorAll('.x-spot:not(.seen), .g-act.hot, .x-node.pulse .x-node-c').forEach(function (e) { e.style.animationDelay = '-' + (ph % 1600) + 'ms'; });
     typeBubble();
     after();
   }
   /* El globo del robot se escribe letra por letra cuando cambia su texto (clic para completarlo) */
-  var lastBubble = '';
+  var lastBubble = '', lastView = '';
   function typeBubble() {
     var bb = document.querySelector('.guide .bubble'); if (!bb) return;
-    var txt = bb.textContent; if (txt === lastBubble) { bb.classList.add('typed'); return; } lastBubble = txt;
+    var txt = bb.textContent; if (txt === lastBubble) { bb.classList.add('typed'); return; } lastBubble = txt; bb.classList.add('fresh');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { bb.classList.add('typed'); return; }
     var nodes = [], w = document.createTreeWalker(bb, NodeFilter.SHOW_TEXT); while (w.nextNode()) nodes.push(w.currentNode);
     var total = 0; nodes.forEach(function (n) { if (!n.parentNode.classList || !n.parentNode.classList.contains('who')) total += n.nodeValue.length; });

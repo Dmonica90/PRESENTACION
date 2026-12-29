@@ -292,7 +292,7 @@ es: {
     useTool:'Ya sabes qué necesita {who}. Abre <b>{tool}</b> en la barra de abajo para resolverlo.',
     goNext:'¡Caso resuelto! Viaja a <b>{place}</b> para el siguiente.', nextHere:'¡Resuelto! Ayuda a la siguiente persona de la tienda.',
     allDone:'¡Todos los casos resueltos! Revisa tu libreta y continúa.',
-    opened:'Caso abierto en {place}.', traveled:'Llegaste a {place}.', solvedLog:'Caso resuelto: {who}.', wrongLog:'Esa no era la opción. Revisa las pistas.',
+    doneH:'¡Todos los casos resueltos!', doneP:'Guardaste {n} notas en tu libreta.', opened:'Caso abierto en {place}.', traveled:'Llegaste a {place}.', solvedLog:'Caso resuelto: {who}.', wrongLog:'Esa no era la opción. Revisa las pistas.',
     open:'Abrir {tool}', close:'Cerrar', pick:'Elige tu respuesta', cont:'Continuar ➜', youAsk:'Tú', learned:'Anotado en tu libreta',
     tools:{ phone:'Teléfono Mi Clip', dir:'Directorio de equipos', agenda:'Agenda', msg:'Mensaje', reply:'Responder' },
     note:'Escenas ilustradas con IA. Las frases de los personajes son texto nuevo de ambientación, por validar.'
@@ -730,7 +730,7 @@ en: {
     useTool:'You know what {who} needs. Open <b>{tool}</b> in the bar below to solve it.',
     goNext:'Case solved! Travel to <b>{place}</b> for the next one.', nextHere:'Solved! Help the next person in the store.',
     allDone:'All cases solved! Check your notebook and continue.',
-    opened:'Case opened at {place}.', traveled:'You arrived at {place}.', solvedLog:'Case solved: {who}.', wrongLog:'That was not the option. Check the clues.',
+    doneH:'All cases solved!', doneP:'You saved {n} notes in your notebook.', opened:'Case opened at {place}.', traveled:'You arrived at {place}.', solvedLog:'Case solved: {who}.', wrongLog:'That was not the option. Check the clues.',
     open:'Open {tool}', close:'Close', pick:'Pick your answer', cont:'Continue ➜', youAsk:'You', learned:'Added to your notebook',
     tools:{ phone:'Mi Clip phone', dir:'Team directory', agenda:'Calendar', msg:'Message', reply:'Reply' },
     note:'Scenes illustrated with AI. Character lines are new ambient text, to be validated.'

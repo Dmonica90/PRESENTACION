@@ -935,3 +935,20 @@ strong{font-weight:700;color:var(--text-heading)}
   .x-found{grid-template-columns:1fr}
 }
 .x-eco ul,.x-found{list-style:none;padding:0}.x-eco li::marker,.x-found li::marker{content:""}
+
+/* ═══ v4.2 · Sin destello al hacer clic dentro de la misma pantalla ═══ */
+.screen.still{animation:none}
+.screen.still :is(.g-say,.g-tool,.x-info,.fb,.pop,.flow-box,.prof-det,.flow-card,.speech,.ok-overlay,.final):not(.fresh){animation:none}
+.bubble:not(.fresh){animation:none}
+
+/* ═══ v4.2 · Cierre del juego integrado (sin tarjeta blanca) ═══ */
+.g-done{background:transparent;color:var(--white);padding:0;border-radius:0}
+.g-done .sub-h{color:var(--white)}
+.g-done .pay-strip{padding:var(--space-6);border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.g-done .pay-strip figcaption{color:rgba(255,255,255,.7)}
+.g-done .pay-strip figcaption b{color:var(--white)}
+.g-done .src{color:rgba(255,255,255,.5)}
+.g-done-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);flex-wrap:wrap;margin-top:var(--space-5);padding:var(--space-5) var(--space-6);border-radius:18px;background:rgba(255,255,255,.06);border:2px solid rgba(255,127,102,.55);box-shadow:0 0 0 4px rgba(255,127,102,.08)}
+.g-done-bar b{display:block;font:800 var(--fs-xl)/1.2 var(--font-display);color:#86efac}
+.g-done-bar span{color:rgba(255,255,255,.75);font-size:var(--fs-sm)}
+@media (max-width:720px){.g-done-bar{margin-bottom:84px}.g-done-bar .btn{width:100%}}
