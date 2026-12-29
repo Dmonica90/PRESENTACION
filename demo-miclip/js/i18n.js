@@ -3,7 +3,7 @@
    (Clip Design System). Los marcadores [..por validar] NO deben llenarse con datos inventados. */
 window.I18N = {
 es: {
-  ui: { sound:'Sonido', on:'On', off:'Off', reset:'Reiniciar demo', next:'Continuar ➜', back:'Volver', points:'pts', streak:'Racha', stamps:'Sellos', station:'Estación' },
+  ui: { sound:'Sonido', on:'On', off:'Off', reset:'Reiniciar demo', next:'Continuar ➜', back:'Volver', prev:'← Regresar', points:'pts', streak:'Racha', stamps:'Sellos', station:'Estación' },
   cold: {
     eyebrow:'Lunes · Tienda de barrio · CDMX',
     t1:'Quieres un café y un pan dulce.',
@@ -37,12 +37,13 @@ es: {
   passport: {
     bubble:'Aquí está tu pasaporte, <strong>{name}</strong>. Son <strong>4 estaciones</strong>: ya sabes qué viene y cuánto dura. Completa el reto de cada una para ganar su <strong>sello</strong>.',
     bubbleDone:'¡Primer sello, <strong>{name}</strong>! La ruta a la Estación 2 ya está trazada.',
-    gtitle:'Tu itinerario <span class="hl">MX · CN · AR</span>',
+    gtitle:'Tu itinerario <span class="hl">MX · AR · EU · CN</span>',
     side1:'Credencial Clipper', side2:'Itinerario',
     fName:'Nombre', fHub:'Hub', fIssued:'Emisión', fNo:'No. de pasaporte',
     play:'En juego', lock:'Próximamente', done:'Sellado', prio:'Performance priorizado',
     cta:'Ir a la Estación 1 ➜', min:'min'
   },
+  cc:{ MX:'México', AR:'Argentina', EU:'Europa', CN:'China' },
   stations:[
     { stamp:'Mercado MX', name:'Conecta · La oportunidad en México y nuestra alianza', dur:10 },
     { stamp:'Valores Clip', name:'Comprende · ¿Qué es Mi Clip?', dur:8 },
@@ -61,9 +62,10 @@ es: {
     bubble:'<strong>Antes de ver los datos</strong>, decide si cada afirmación sobre el mercado mexicano es <strong>Mito</strong> o <strong>Realidad</strong>. Acierto <strong>+50</strong>, error <strong>−15</strong>.',
     bOk:'¡Exacto! Sigue así.', bKo:'Casi. Lee el porqué: es la clave de todo Consumer.',
     gtitle:'Reto · <span class="hl">Mito vs. Realidad</span>',
-    eyebrow:'Bloque 1.1 · Reto', h:'Mito vs. Realidad', card:'Tarjeta', of:'de',
+    eyebrow:'Bloque 1.1 · Reto', h:'Mito vs. Realidad', card:'Frase', of:'de',
     myth:'Mito', reality:'Realidad', ok:'¡Correcto!', ko:'No exactamente', answer:'Respuesta',
-    nextCard:'Siguiente tarjeta ➜', done:'Ver el mapa de fricción ➜',
+    nextCard:'Siguiente frase ➜', done:'Ver el mapa de fricción ➜',
+    vendor:'Don Beto · tienda de abarrotes', says:'Don Beto te dice:', deny:'¡Es mito!', affirm:'¡Es realidad!', vOk:'«¡Me cachaste! Tienes razón.»', vKo:'«Mmm… no exactamente, joven.»',
     cards:[
       { s:'“Como México tiene alta penetración de teléfonos inteligentes, la mayoría de las compras diarias ya se pagan con billeteras digitales.”', a:'myth',
         ok:'Correcto. Aunque muchas personas en México tienen teléfono inteligente, gran parte de los pagos diarios sigue en efectivo por barreras de acceso, procesos complejos o baja confianza en servicios financieros tradicionales.',
@@ -95,10 +97,13 @@ es: {
     cta:'Construir el Flywheel ➜'
   },
   flywheel: {
-    bubble:'Conecta lo que aporta cada aliado para activar nuestro <strong>Flywheel</strong>: un ciclo donde cada parte del ecosistema impulsa el crecimiento de la otra. <strong>Toca un aporte</strong> y luego <strong>toca al aliado</strong>.',
+    bubble:'Arma nuestro <strong>Flywheel</strong>: un ciclo donde cada parte del ecosistema impulsa el crecimiento de la otra. <strong>Toca las fotos en el orden del ciclo</strong>, empezando por arriba.',
+    pick0:'> ¿Qué pone a girar la rueda? Toca la primera_', pickN:'> ¿Y luego qué pasa? Toca la siguiente_',
+    errW:'Sigue el ciclo: más comercios Clip hacen más útil Mi Clip; eso atrae a más consumidores, y ellos generan más ventas para los comercios.',
+    allyH:'Lo que aporta cada aliado',
     bubbleDone:'<strong>¡Flywheel en marcha!</strong> Así se refuerzan Merchant y Consumer.',
-    gtitle:'Bloque 1.3 · <span class="hl">Constructor del Flywheel</span>',
-    eyebrow:'Bloque 1.3 · Ensamblaje', h:'Constructor del Flywheel',
+    gtitle:'Bloque 1.3 · <span class="hl">Efecto Flywheel</span>',
+    eyebrow:'Bloque 1.3 · Ensamblaje', h:'Efecto Flywheel',
     clip:'Clip', clipS:'desde 2012', ant:'Ant International', antS:'aliado global',
     items:[
       { t:'Red de cientos de miles de comercios (Merchant) en México.', p:'clip' },
@@ -128,10 +133,10 @@ es: {
     again:'Probar con otro Hub', next:'Estación 2 · Próximamente'
   },
   map: {
-    bubble:'Este es tu itinerario, <strong>{name}</strong>: <strong>4 estaciones</strong> conectadas MX · CN · AR. Elige por dónde empezar; te recomiendo la que pulsa. Cada reto superado gana su <strong>sello</strong>.',
+    bubble:'Este es tu itinerario, <strong>{name}</strong>: <strong>4 estaciones</strong> alrededor del mundo: México, Argentina, Europa y China. Elige por dónde empezar; te recomiendo la que pulsa. Cada reto superado gana su <strong>sello</strong>.',
     bubbleOne:'¡Sello ganado! La ruta hacia tu siguiente destino ya está trazada. ¿A dónde vas ahora?',
     bubbleAll:'<strong>¡Pasaporte completo, {name}!</strong> Las 4 estaciones están selladas.',
-    gtitle:'Tu itinerario <span class="hl">MX · CN · AR</span>',
+    gtitle:'Tu itinerario <span class="hl">MX · AR · EU · CN</span>',
     legend:'Toca una estación para entrar', rec:'Recomendada', play:'En juego', done:'Sellada', replay:'Repetir',
     complete:'Ver mi pasaporte completo 🏆', stampsOf:'sellos'
   },
@@ -172,7 +177,7 @@ es: {
     flowH:'Por qué esto importa en Consumer',
     flow:'Cuando el mismo ecosistema que le da herramientas al negocio le ofrece soluciones a la persona, todo fluye mejor:',
     flowK:['El negocio cobra más fácil.','La persona paga más fácil.','Ambos se mantienen dentro del sistema formal.'],
-    vidH:'Para ver más',
+    vidH:'Una ruta por los negocios de México', vidStart:'▶ Para empezar',
     v:[ { t:'Clip | Hecho en México', s:'Secretaría de Economía' }, { t:'Ruta Clip del Taco: negocios con sabor a México', s:'Clip' } ],
     play:'Reproducir', open:'Abrir en YouTube ↗',
     pSrc:'Fuente: curso <em>Live it México: Making ideas happen</em> (Clip).',
@@ -244,8 +249,18 @@ es: {
       { who:'Carlos', av:'💡', q:'Carlos necesita pagar su recibo de luz y recargar saldo en su teléfono antes de salir de casa.', c:1,
         ok:'Correcto. Carlos resuelve ambas tareas en minutos desde Mi Clip, sin hacer filas.', ko:'Ese módulo no incluye recibos ni tiempo aire. Selecciona Servicios y recargas dentro de Transferencias y servicios.' },
       { who:'Ana', av:'💸', q:'Ana necesita enviar dinero a su hermano para un gasto imprevisto.', c:2,
-        ok:'Correcto. Con la función de transferencia de Mi Clip, el dinero llega al instante.', ko:'Ese flujo no envía dinero entre personas. Selecciona Transferencias para hacer un envío inmediato.' }
+        ok:'Correcto. Con la función de transferencia de Mi Clip, el dinero llega al instante.', ko:'Ese flujo no envía dinero entre personas. Selecciona Transferencias para hacer un envío inmediato.' },
+      { who:'Don Beto', av:'🏪', q:'Don Beto, el dueño de la tienda, te cuenta: «Una clienta quiere pagar con Mi Clip, pero no tiene saldo en la app.» ¿Qué flujo le enseñas?', c:3,
+        ok:'Correcto. Con Fondeo y saldo, la clienta agrega fondos en minutos y revisa sus movimientos en tiempo real; después paga en la terminal de Don Beto.', ko:'Ese flujo no agrega dinero a la cuenta. Selecciona Fondeo y saldo para que la clienta pueda cargar saldo.' }
     ],
+    sBubble:'Bienvenido a la tiendita de <strong>Don Beto</strong>. Hay <strong>4 personas</strong> que necesitan ayuda: toca a cada una y resuelve su caso con el teléfono Mi Clip.',
+    sDone:'<strong>¡Día resuelto!</strong> Usaste los flujos clave de Mi Clip donde la gente compra todos los días.',
+    sEyebrow:'Bloque 3 · La tiendita', sH:'Un día en la tienda de Don Beto',
+    sHint:'👆 Toca a una persona (o a Don Beto) para ayudarle', sAll:'✔ Ya ayudaste a todos. Revisa tu libreta.',
+    sPick:'> Elige en el teléfono el flujo de Mi Clip que lo resuelve_',
+    clock:'Hora', times:['9:00 AM','11:00 AM','1:00 PM','3:00 PM','5:00 PM'], notebook:'Libreta de flujos', nbEmpty:'Aquí se anotan los flujos de Mi Clip que vas usando.',
+    backStore:'← Volver a la tienda', backStore2:'Volver a la tienda ➜', sFinish:'Ver cómo se resolvió el día ➜', learned:'Anotado en tu libreta',
+    payH:'Así se ve un pago real en Mi Clip',
     done:'¡Resuelto!', retry:'Intenta otro flujo', nextMis:'Siguiente misión ➜', mCta:'Ver mi resultado ➜'
   },
   l4: {
@@ -301,7 +316,7 @@ es: {
     bubble:'<strong>{name}</strong>, completaste las 4 estaciones. Bienvenida y bienvenido oficialmente a Consumer.',
     gtitle:'Pasaporte <span class="hl">completo</span>',
     eyebrow:'Cierre · Onboarding Consumer', h:'¡Lo lograste, {name}!',
-    lead:'Tus 4 sellos, tu puntaje y tu ruta MX · CN · AR completa.',
+    lead:'Tus 4 sellos, tu puntaje y tu ruta MX · AR · EU · CN completa.',
     pass:'Aprobado', fail:'Por reforzar', min:'Mínimo 80% de aciertos al primer intento',
     map:'Volver al mapa', again:'Probar con otro Hub'
   },
@@ -335,7 +350,7 @@ es: {
   }
 },
 en: {
-  ui: { sound:'Sound', on:'On', off:'Off', reset:'Restart demo', next:'Continue ➜', back:'Back', points:'pts', streak:'Streak', stamps:'Stamps', station:'Station' },
+  ui: { sound:'Sound', on:'On', off:'Off', reset:'Restart demo', next:'Continue ➜', back:'Back', prev:'← Back', points:'pts', streak:'Streak', stamps:'Stamps', station:'Station' },
   cold: {
     eyebrow:'Monday · Neighborhood store · Mexico City',
     t1:'You want a coffee and a sweet bread.',
@@ -369,12 +384,13 @@ en: {
   passport: {
     bubble:'Here is your passport, <strong>{name}</strong>. There are <strong>4 stations</strong>: you know what is coming and how long it takes. Complete each challenge to earn its <strong>stamp</strong>.',
     bubbleDone:'First stamp, <strong>{name}</strong>! The route to Station 2 is ready.',
-    gtitle:'Your itinerary <span class="hl">MX · CN · AR</span>',
+    gtitle:'Your itinerary <span class="hl">MX · AR · EU · CN</span>',
     side1:'Clipper credential', side2:'Itinerary',
     fName:'Name', fHub:'Hub', fIssued:'Issued', fNo:'Passport no.',
     play:'In play', lock:'Coming soon', done:'Stamped', prio:'Performance prioritized',
     cta:'Go to Station 1 ➜', min:'min'
   },
+  cc:{ MX:'Mexico', AR:'Argentina', EU:'Europe', CN:'China' },
   stations:[
     { stamp:'Market MX', name:'Connect · The Opportunity in Mexico & Our Partnership', dur:10 },
     { stamp:'Clip values', name:'Understand · What is Mi Clip?', dur:8 },
@@ -393,9 +409,10 @@ en: {
     bubble:'<strong>Before reviewing the data</strong>, decide whether each statement about the Mexican market is a <strong>Myth</strong> or <strong>Reality</strong>. Correct <strong>+50</strong>, wrong <strong>−15</strong>.',
     bOk:'Exactly! Keep going.', bKo:'Close. Read why: it is the key to all of Consumer.',
     gtitle:'Challenge · <span class="hl">Myth vs. Reality</span>',
-    eyebrow:'Block 1.1 · Challenge', h:'Myth vs. Reality', card:'Card', of:'of',
+    eyebrow:'Block 1.1 · Challenge', h:'Myth vs. Reality', card:'Statement', of:'of',
     myth:'Myth', reality:'Reality', ok:'Correct!', ko:'Not quite', answer:'Answer',
-    nextCard:'Next card ➜', done:'See the friction map ➜',
+    nextCard:'Next statement ➜', done:'See the friction map ➜',
+    vendor:'Don Beto · corner grocery store', says:'Don Beto tells you:', deny:'It\'s a myth!', affirm:'It\'s reality!', vOk:'“You got me! You\'re right.”', vKo:'“Hmm… not quite, my friend.”',
     cards:[
       { s:'“Because Mexico has high smartphone penetration, most daily purchases are already paid with digital wallets.”', a:'myth',
         ok:'Correct. Although many people in Mexico own a smartphone, most daily payments still happen in cash due to access barriers, complex processes, or low trust in traditional financial services.',
@@ -427,10 +444,13 @@ en: {
     cta:'Build the Flywheel ➜'
   },
   flywheel: {
-    bubble:'Connect what each partner brings to activate our <strong>Flywheel</strong>: a cycle where each side of the ecosystem drives growth for the other. <strong>Tap a contribution</strong>, then <strong>tap the partner</strong>.',
+    bubble:'Build our <strong>Flywheel</strong>: a cycle where each side of the ecosystem drives growth for the other. <strong>Tap the photos in cycle order</strong>, starting at the top.',
+    pick0:'> What starts the wheel turning? Tap the first one_', pickN:'> And what happens next? Tap the next one_',
+    errW:'Follow the cycle: more Clip merchants make Mi Clip more useful; that attracts more consumers, and they generate more sales for merchants.',
+    allyH:'What each partner brings',
     bubbleDone:'<strong>Flywheel running!</strong> This is how Merchant and Consumer reinforce each other.',
-    gtitle:'Block 1.3 · <span class="hl">Flywheel Builder</span>',
-    eyebrow:'Block 1.3 · Assembly', h:'Flywheel Builder',
+    gtitle:'Block 1.3 · <span class="hl">Flywheel Effect</span>',
+    eyebrow:'Block 1.3 · Assembly', h:'Flywheel Effect',
     clip:'Clip', clipS:'since 2012', ant:'Ant International', antS:'global partner',
     items:[
       { t:'Network of hundreds of thousands of merchants in Mexico.', p:'clip' },
@@ -460,10 +480,10 @@ en: {
     again:'Try another Hub', next:'Station 2 · Coming soon'
   },
   map: {
-    bubble:'This is your itinerary, <strong>{name}</strong>: <strong>4 stations</strong> connected MX · CN · AR. Choose where to start; I recommend the one that is pulsing. Each challenge you complete earns its <strong>stamp</strong>.',
+    bubble:'This is your itinerary, <strong>{name}</strong>: <strong>4 stations</strong> around the world: Mexico, Argentina, Europe and China. Choose where to start; I recommend the one that is pulsing. Each challenge you complete earns its <strong>stamp</strong>.',
     bubbleOne:'Stamp earned! The route to your next destination is ready. Where to next?',
     bubbleAll:'<strong>Passport complete, {name}!</strong> All 4 stations are stamped.',
-    gtitle:'Your itinerary <span class="hl">MX · CN · AR</span>',
+    gtitle:'Your itinerary <span class="hl">MX · AR · EU · CN</span>',
     legend:'Tap a station to enter', rec:'Recommended', play:'In play', done:'Stamped', replay:'Replay',
     complete:'See my complete passport 🏆', stampsOf:'stamps'
   },
@@ -504,7 +524,7 @@ en: {
     flowH:'Why this matters in Consumer',
     flow:'When the same ecosystem that gives tools to the business also offers solutions to the person, everything flows better:',
     flowK:['The business gets paid more easily.','The person pays more easily.','Both stay within the formal system.'],
-    vidH:'Watch more',
+    vidH:'A tour of Mexican businesses', vidStart:'▶ To start',
     v:[ { t:'Clip | Made in Mexico', s:'Mexico\'s Ministry of Economy' }, { t:'Clip Taco Route: businesses with a taste of Mexico', s:'Clip' } ],
     play:'Play', open:'Open on YouTube ↗',
     pSrc:'Source: <em>Live it México: Making ideas happen</em> course (Clip).',
@@ -576,8 +596,18 @@ en: {
       { who:'Carlos', av:'💡', q:'Carlos needs to pay his electricity bill and top up his mobile phone before leaving home.', c:1,
         ok:'Correct. Carlos completes both tasks in minutes in Mi Clip, without waiting in line.', ko:'That module does not cover bills or top-ups. Select Bills and top-ups under Transfers and Daily Services.' },
       { who:'Ana', av:'💸', q:'Ana needs to send money to her brother for an unexpected expense.', c:2,
-        ok:'Correct. With Mi Clip\'s transfer feature, the money arrives right away.', ko:'That flow does not send money between people. Select Transfers to send money right away.' }
+        ok:'Correct. With Mi Clip\'s transfer feature, the money arrives right away.', ko:'That flow does not send money between people. Select Transfers to send money right away.' },
+      { who:'Don Beto', av:'🏪', q:'Don Beto, the store owner, tells you: “A customer wants to pay with Mi Clip, but she has no balance in the app.” Which flow do you show her?', c:3,
+        ok:'Correct. With Funding and balance, the customer adds funds in minutes and checks her activity in real time; then she pays at Don Beto\'s terminal.', ko:'That flow does not add money to the account. Select Funding and balance so the customer can top up.' }
     ],
+    sBubble:'Welcome to <strong>Don Beto</strong>\'s corner store. <strong>4 people</strong> need help: tap each one and solve their case with the Mi Clip phone.',
+    sDone:'<strong>Day solved!</strong> You used Mi Clip\'s key flows where people shop every day.',
+    sEyebrow:'Block 3 · The corner store', sH:'A day at Don Beto\'s store',
+    sHint:'👆 Tap a person (or Don Beto) to help them', sAll:'✔ You helped everyone. Check your notebook.',
+    sPick:'> Choose the Mi Clip flow that solves it on the phone_',
+    clock:'Time', times:['9:00 AM','11:00 AM','1:00 PM','3:00 PM','5:00 PM'], notebook:'Flow notebook', nbEmpty:'The Mi Clip flows you use are noted here.',
+    backStore:'← Back to the store', backStore2:'Back to the store ➜', sFinish:'See how the day went ➜', learned:'Noted in your notebook',
+    payH:'This is what a real Mi Clip payment looks like',
     done:'Solved!', retry:'Try another flow', nextMis:'Next mission ➜', mCta:'See my result ➜'
   },
   l4: {
@@ -633,7 +663,7 @@ en: {
     bubble:'<strong>{name}</strong>, you completed all 4 stations. Officially, welcome to Consumer.',
     gtitle:'Passport <span class="hl">complete</span>',
     eyebrow:'Wrap-up · Onboarding Consumer', h:'You did it, {name}!',
-    lead:'Your 4 stamps, your score, and your full MX · CN · AR route.',
+    lead:'Your 4 stamps, your score, and your full MX · AR · EU · CN route.',
     pass:'Passed', fail:'Needs review', min:'Minimum 80% first-try answers',
     map:'Back to the map', again:'Try another Hub'
   },

@@ -11,9 +11,9 @@
 
   function blocks() {
     return { prof: { seen: [], open: null }, myth: { i: 0, ans: [] }, fric: { seen: [], open: null, q: null },
-      fly: { placed: {}, sel: null, tried: {} }, mxq: { i: 0, ans: [] },
+      fly: { n: 0, err: false }, mxq: { i: 0, ans: [] },
       cls: { placed: {}, sel: null, tried: {} }, dil: { i: 0, ans: [] },
-      tour: { seen: [], open: null, pay: -1 }, mis: { i: 0, tries: [], solved: [] },
+      tour: { seen: [], open: null, pay: -1 }, mis: { i: 0, tries: [], solved: [] }, store: { open: null, solved: [], tries: {} },
       who: { i: 0, ans: [] }, ev: { i: 0, ans: [] }, perf: { show: false }, plan: { on: [] } };
   }
   function fresh() {
@@ -39,7 +39,7 @@
   function steps(st) {
     if (st === 0) return S.hub === 'mx' ? ['mxIntro', 'mxStats', 'mxQuiz', 'flywheel', 'debrief'] : ['intro', 'mxData', 'mxClip', 'myth', 'friction', 'flywheel', 'debrief'];
     if (st === 1) return ['l2Value', 'l2Sort', 'l2Dil', 'debrief'];
-    if (st === 2) return ['l3Tour', 'l3Mis', 'debrief'];
+    if (st === 2) return ['l3Store', 'debrief'];
     return ['l4Who', 'l4Perf', 'l4Eval', 'l4Plan'];
   }
   function cur() { return S.screen === 'st' ? steps(S.st)[S.step] : S.screen; }
@@ -141,7 +141,8 @@
     return hud() + '<div class="stage screen">' + g + '<main class="main"><div class="main-in' + (wide === 'x' ? ' wide xwide' : wide ? ' wide' : '') + '">' + main + '</div></main></div>';
   }
   function card(eyebrow, h, body) {
-    return '<section class="card"><p class="eyebrow">' + eyebrow + '</p><h2>' + h + '</h2>' + body + '</section>';
+    var back = S.screen === 'st' ? '<button class="back-btn" data-back>' + L().ui.prev + '</button>' : '';
+    return '<section class="card">' + back + '<p class="eyebrow">' + eyebrow + '</p><h2>' + h + '</h2>' + body + '</section>';
   }
   function foot(label, attr) { return '<div class="card-foot"><span></span><button class="btn btn-primary" ' + (attr || 'data-next') + '>' + label + '</button></div>'; }
   function dotsOf(items, ans, i, isOk) {
@@ -211,8 +212,8 @@
   };
 
   /* ── MAPA · pasaporte abierto con itinerario ─────────── */
-  var PINS = [ // % sobre el mapa (desktop)
-    { x: 15, y: 50, c: 'MX' }, { x: 38.5, y: 9 }, { x: 62, y: 50, c: 'CN' }, { x: 85.5, y: 9, c: 'AR' }];
+  var PINS = [ // % sobre assets/world.svg (Natural Earth, recortado)
+    { x: 19.7, y: 39, c: 'MX' }, { x: 30.6, y: 82.3, c: 'AR' }, { x: 48, y: 20.8, c: 'EU' }, { x: 74.6, y: 29.9, c: 'CN' }];
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = ((h << 5) - h) + s.charCodeAt(i); h |= 0; } return h; }
   function stampHTML(i, ts, hit) {
     var name = L().stations[i].stamp.toUpperCase();
@@ -228,31 +229,34 @@
         '<div class="pp-f"><small>' + p.fIssued + '</small><b>' + fmtDate(S.issued) + '</b></div>' +
         '<div class="pp-f"><small>' + p.fNo + '</small><b>' + num + '</b></div></div></div>' +
       '<div class="pp-score"><div><b>' + S.score + '</b><small>' + t.debrief.tPts + '</small></div><div><b id="pp-stamps">' + stampCount() + '/4</b><small>' + t.map.stampsOf + '</small></div><div><b>×' + S.best + '</b><small>' + t.debrief.tStreak + '</small></div></div>' +
-      '<p class="pp-mrz">P&lt;CLIP&lt;' + esc(S.name.toUpperCase()).replace(/\s+/g, '&lt;') + '&lt;&lt;MX&lt;CN&lt;AR&lt;&lt;' + num.replace(/-/g, '') + '</p></div>';
+      '<p class="pp-mrz">P&lt;CLIP&lt;' + esc(S.name.toUpperCase()).replace(/\s+/g, '&lt;') + '&lt;&lt;MX&lt;AR&lt;EU&lt;CN&lt;&lt;' + num.replace(/-/g, '') + '</p></div>';
   }
   function itinerary(hold) {
     var t = L(), m = t.map, rec = S.stamps.indexOf(null);
     var segs = [0, 1, 2].map(function (i) {
-      var a = PINS[i], b = PINS[i + 1], mx = (a.x + b.x) / 2, my = Math.min(a.y, b.y) - 4;
-      var d = 'M' + a.x * 6 + ' ' + a.y * 3.6 + ' Q' + mx * 6 + ' ' + my * 3.6 + ' ' + b.x * 6 + ' ' + b.y * 3.6;
+      var a = PINS[i], b = PINS[i + 1], mx = (a.x + b.x) / 2, my = Math.min(a.y, b.y) - 14;
+      var d = 'M' + a.x * 10 + ' ' + a.y * 4.25 + ' Q' + mx * 10 + ' ' + my * 4.25 + ' ' + b.x * 10 + ' ' + b.y * 4.25;
       var inked = S.stamps[i] && hold !== i;
       return '<path class="seg-base" d="' + d + '"/><path class="seg-ink' + (inked ? ' on' : '') + '" id="seg-' + i + '" d="' + d + '" pathLength="100"/>';
     }).join('');
-    var pins = t.stations.map(function (s, i) {
-      var p = PINS[i], done = S.stamps[i] && hold !== i, isRec = i === rec;
+    var pins = PINS.map(function (p, i) {
+      var done = S.stamps[i] && hold !== i, isRec = i === rec;
+      return '<button class="pin' + (done ? ' done' : '') + (isRec ? ' rec' : '') + '" id="pin-' + i + '" data-station="' + i + '" style="--x:' + p.x + '%;--y:' + p.y + '%" aria-label="' + (i + 1) + ' · ' + t.cc[p.c] + ' · ' + t.stations[i].name + '">' +
+        '<span class="pin-node">' + (done ? '✔' : i + 1) + '</span><span class="pin-cc">' + t.cc[p.c] + '</span></button>';
+    }).join('');
+    var rows = t.stations.map(function (s, i) {
+      var done = S.stamps[i] && hold !== i, isRec = i === rec;
       var dur = i === 0 && S.hub === 'mx' ? 4 : s.dur;
       var badge = done ? '<span class="stn-badge b-done">✔ ' + m.done + '</span>' : isRec ? '<span class="stn-badge b-play">● ' + m.rec + '</span>' : '<span class="stn-badge b-open">' + m.play + '</span>';
       var prio = i === 3 && S.hub === 'cn' ? '<span class="stn-badge b-prio">★ ' + t.passport.prio + '</span>' : '';
-      return '<button class="pin' + (done ? ' done' : '') + (isRec ? ' rec' : '') + '" id="pin-' + i + '" data-station="' + i + '" style="left:' + p.x + '%;top:' + p.y + '%">' +
-        '<span class="pin-node">' + (done ? '✔' : i + 1) + '</span>' +
-        '<span class="pin-card"><small>' + (p.c ? '<i class="cc">' + p.c + '</i> ' : '') + s.stamp + '</small><b>' + s.name.split(' · ')[0] + '</b><span class="pin-long">' + s.name.split(' · ').slice(1).join(' · ') + '</span><span class="pin-meta">' + dur + ' ' + t.passport.min + (i === 0 && S.hub === 'mx' ? ' · Express' : '') + '</span>' + badge + prio + '</span>' +
-        '<span class="pin-stamp" id="slot-' + i + '">' + (done ? stampHTML(i, S.stamps[i], false) : '') + '</span></button>';
+      return '<button class="stn-row' + (done ? ' done' : '') + (isRec ? ' rec' : '') + '" id="row-' + i + '" data-station="' + i + '">' +
+        '<span class="stn-n">' + (done ? '✔' : i + 1) + '</span><span class="stn-txt"><small><i class="cc">' + PINS[i].c + '</i> ' + s.stamp + ' · ' + dur + ' ' + t.passport.min + (i === 0 && S.hub === 'mx' ? ' · Express' : '') + '</small><b>' + s.name.split(' · ')[0] + ' <span class="pin-long">· ' + s.name.split(' · ').slice(1).join(' · ') + '</span></b></span>' +
+        '<span class="stn-badges">' + badge + prio + '</span><span class="pin-stamp" id="slot-' + i + '">' + (done ? stampHTML(i, S.stamps[i], false) : '') + '</span></button>';
     }).join('');
-    return '<div class="pp-page pp-map"><div class="pp-head"><span class="eyebrow">' + t.passport.side2 + ' · MX — CN — AR</span><span class="legend">' + m.legend + '</span></div>' +
-      '<div class="itinerary"><svg class="itin-svg" viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true">' +
+    return '<div class="pp-page pp-map"><div class="pp-head"><span class="eyebrow">' + t.passport.side2 + '</span><span class="legend">' + m.legend + '</span></div>' +
+      '<div class="itinerary"><svg class="itin-svg" viewBox="0 0 1000 425" preserveAspectRatio="none" aria-hidden="true">' +
         '<defs><linearGradient id="ink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ce0058"/><stop offset="1" stop-color="#fc4c02"/></linearGradient></defs>' +
-        '<ellipse class="land" cx="90" cy="230" rx="85" ry="95"/><ellipse class="land" cx="372" cy="215" rx="95" ry="85"/><ellipse class="land" cx="515" cy="95" rx="75" ry="70"/>' +
-        segs + '</svg>' + pins + '</div></div>';
+        segs + '</svg>' + pins + '</div><div class="stn-list">' + rows + '</div></div>';
   }
   V.map = function () {
     var m = L().map, all = stampCount() === 4, hold = S.just;
@@ -265,42 +269,50 @@
   /* ── Estación 1 · Conecta ─────────────────────────────── */
   V.intro = function () {
     var t = L().intro;
-    return stage(guide('front_happy', t.bubble, t.gtitle), card(t.eyebrow, t.h, '<p class="lead">' + t.lead + '</p>' +
-      '<ul class="goals">' + t.g.map(function (g, i) { return '<li><span class="n">' + (i + 1) + '</span><span>' + g + '</span></li>'; }).join('') + '</ul>' +
-      '<button class="btn btn-primary btn-block" data-next>' + t.cta + '</button>'));
+    return stage(guide('front_happy', t.bubble, t.gtitle), card(t.eyebrow, t.h, '<p class="lead">' + t.lead + '</p>' + introBody(t.g, t.cta)), true);
   };
 
-  function ytVids(t) {
-    return VIDEOS.map(function (id, i) {
-      return '<figure class="vid"><div class="vid-frame" id="vf-' + i + '">' +
-        '<button class="vid-play" data-vid="' + i + '" aria-label="' + t.play + ': ' + t.v[i].t + '" style="background-image:url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)"><span class="vid-btn">▶</span></button></div>' +
-        '<figcaption><b>' + t.v[i].t + '</b><small>' + t.v[i].s + '</small><a href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">' + t.open + '</a></figcaption></figure>';
-    }).join('');
+  var THUMBS = ['yt_hecho', 'yt_taco'];
+  function photo(n) { return A + 'photos/' + n + '.jpg'; }
+  function ytVid(i) {
+    var t = L().ctx, id = VIDEOS[i];
+    return '<figure class="vid"><div class="vid-frame" id="vf-' + i + '">' +
+      '<button class="vid-play" data-vid="' + i + '" aria-label="' + t.play + ': ' + t.v[i].t + '" style="background-image:url(' + photo(THUMBS[i]) + ')"><span class="vid-btn">▶</span></button></div>' +
+      '<figcaption><b>' + t.v[i].t + '</b><small>' + t.v[i].s + ' · <a href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">' + t.open + '</a></small></figcaption></figure>';
+  }
+  function introBody(goals, cta) {
+    return '<div class="intro-grid"><div><ul class="goals">' + goals.map(function (g, i) { return '<li><span class="n">' + (i + 1) + '</span><span>' + g + '</span></li>'; }).join('') + '</ul></div>' +
+      '<div class="intro-vid"><p class="eyebrow">' + L().ctx.vidStart + '</p>' + ytVid(0) + '</div></div>' +
+      '<div class="card-foot"><span></span><button class="btn btn-primary" data-next>' + cta + '</button></div>';
   }
   V.mxData = function () {
     var t = L().ctx;
-    var stats = '<div class="stat hero"><img src="' + icon('pago_efectivo') + '" alt=""><div><div class="v">' + t.hero.v + '</div><p>' + t.hero.p + '</p></div></div>' +
-      t.s.map(function (x) { return '<div class="stat"><img src="' + icon(x.i) + '" alt=""><div><div class="v">' + x.v + '</div><p>' + x.p + '</p></div></div>'; }).join('');
+    var figs = t.s.map(function (x) { return '<div class="fig"><b class="grad">' + x.v + '</b><p>' + x.p + '</p></div>'; }).join('');
     var why = t.why.map(function (w) { return '<div class="why"><img src="' + icon(w.i) + '" alt=""><div><b>' + w.h + '</b><p>' + w.p + '</p></div></div>'; }).join('');
     return stage(guide('side_question', t.dBubble, t.dGtitle), card(t.dEyebrow, t.dH,
-      '<p class="lead">' + t.dLead + '</p><div class="stats">' + stats + '</div><p class="src">' + t.src + '</p>' +
+      '<p class="lead">' + t.dLead + '</p>' +
+      '<div class="hero-split"><figure class="hero-ph" style="background-image:url(' + photo('mercado') + ')"><figcaption><b>' + t.hero.v + '</b><span>' + t.hero.p + '</span></figcaption></figure>' +
+      '<div class="figs">' + figs + '</div></div><p class="src">' + t.src + '</p>' +
       '<h3 class="sub-h">' + t.whyH + '</h3><div class="whys">' + why + '</div>' + foot(t.dCta)), true);
   };
+  var PROF_PH = ['prof_digital', 'prof_influencer', 'prof_barrio', 'prof_consolidado'];
   V.mxClip = function () {
     var t = L().ctx, P = S.b.prof, all = P.seen.length === t.prof.length;
     var cards = t.prof.map(function (p, i) {
       var open = P.open === i, seen = P.seen.indexOf(i) > -1;
-      return '<button class="prof' + (open ? ' open' : '') + (seen ? ' seen' : '') + '" data-prof="' + i + '" aria-expanded="' + open + '" style="--pc:' + p.c + '"><span class="prof-n">' + (seen ? '✓ ' : '+ ') + p.n + '</span></button>';
+      return '<button class="prof' + (open ? ' open' : '') + (seen ? ' seen' : '') + '" data-prof="' + i + '" aria-expanded="' + open + '" style="--pc:' + p.c + '">' +
+        '<span class="prof-ph" style="background-image:url(' + photo(PROF_PH[i]) + ')">' + (seen ? '<i class="prof-ok">✔</i>' : '<i class="prof-plus">+</i>') + '</span><span class="prof-n">' + p.n + '</span></button>';
     }).join('');
     var det = P.open === null ? '<div class="prof-det hint"><p>' + t.profHint + '</p></div>' :
       '<div class="prof-det" style="--pc:' + t.prof[P.open].c + '"><h4>' + t.prof[P.open].n + '</h4><dl>' +
       t.prof[P.open].d.map(function (d, k) { return '<dt>' + t.lab[k] + '</dt><dd>' + d + '</dd>'; }).join('') + '</dl></div>';
     var flow = all ? '<div class="flow-box"><b>' + t.flowH + '</b><p>' + t.flow + '</p><ul>' + t.flowK.map(function (k) { return '<li>' + k + '</li>'; }).join('') + '</ul></div>' : '';
     return stage(guide(all ? 'side_happy' : 'front_normal', all ? t.pBubbleDone : t.pBubble, t.pGtitle), card(t.pEyebrow, t.pH,
-      '<p class="lead">' + t.pLead + '</p><div class="value-pills offer">' + t.offer.map(function (o) { return '<span>' + o + '</span>'; }).join('') + '</div>' +
+      '<div class="clip-hero"><div><p class="lead">' + t.pLead + '</p><div class="value-pills offer">' + t.offer.map(function (o) { return '<span>' + o + '</span>'; }).join('') + '</div></div>' +
+      '<figure class="clip-hero-ph" style="background-image:url(' + photo('cafe') + ')"></figure></div>' +
       '<h3 class="sub-h">' + t.profH + ' <small class="prof-count">' + P.seen.length + '/' + t.prof.length + ' ' + t.profOf + '</small></h3>' +
       '<div class="profs">' + cards + '</div>' + det + flow +
-      '<h3 class="sub-h">' + t.vidH + '</h3><div class="vids two">' + ytVids(t) + '</div><p class="src">' + t.pSrc + '</p>' +
+      '<h3 class="sub-h">' + t.vidH + '</h3><div class="vids one">' + ytVid(1) + '</div><p class="src">' + t.pSrc + '</p>' +
       foot(t.pCta, 'data-next' + (all ? '' : ' disabled'))), true);
   };
 
@@ -310,26 +322,26 @@
     var bubble = !answered ? t.bubble : right ? t.bOk : t.bKo;
     var note = answered && i === 1 && t.hubNote[S.hub] ? '<div class="hub-note">' + t.hubNote[S.hub] + '</div>' : '';
     var last = i === t.cards.length - 1;
-    var body = '<div class="card-foot" style="margin-top:0"><span class="step-count">' + t.card + ' ' + (i + 1) + ' ' + t.of + ' ' + t.cards.length + '</span>' +
-      dotsOf(t.cards, M.ans, i, function (k, x) { return x === t.cards[k].a; }) + '</div>' +
-      '<div class="flip' + (answered ? ' flipped' : '') + '"><div class="flip-in">' +
-        '<div class="face face-front" aria-hidden="' + answered + '"><p class="eyebrow">' + t.myth + ' · ' + t.reality + '?</p><p class="q">' + c.s + '</p></div>' +
-        '<div class="face face-back ' + (right ? 'ok' : 'ko') + '" aria-hidden="' + !answered + '">' + (answered ?
-          '<div class="verdict"><span class="ic">' + (right ? '✔' : '✕') + '</span>' + (right ? t.ok : t.ko) + '</div>' +
-          '<span class="answer-tag">' + t.answer + ': ' + (c.a === 'myth' ? t.myth : t.reality).toUpperCase() + '</span>' +
-          '<p>' + (right ? c.ok : c.ko) + '</p>' : '') + '</div>' +
-      '</div></div>' +
-      (answered ? note + foot(last ? t.done : t.nextCard, 'data-act="myth-next"')
-        : '<div class="choice-row"><button class="choice-big" data-myth="myth"><span class="k">🙅</span>' + t.myth + '</button><button class="choice-big" data-myth="reality"><span class="k">✅</span>' + t.reality + '</button></div>');
-    return stage(guide(!answered ? 'side_question' : right ? 'side_gino' : 'front_normal', bubble, t.gtitle), card(t.eyebrow, t.h, body));
+    var say = !answered ? '<small>' + t.says + '</small>' + c.s :
+      '<small>' + (right ? t.vOk : t.vKo) + '</small><span class="answer-tag ' + (right ? 'ok' : 'ko') + '">' + t.answer + ': ' + (c.a === 'myth' ? t.myth : t.reality).toUpperCase() + '</span>';
+    var scene = '<div class="shop-scene' + (answered ? (right ? ' is-ok' : ' is-ko') : '') + '" style="background-image:url(' + photo('tienda_dueno') + ')">' +
+      '<div class="shop-top"><span class="shop-tag">🏪 ' + t.vendor + '</span><span class="step-count">' + t.card + ' ' + (i + 1) + ' ' + t.of + ' ' + t.cards.length + '</span>' +
+        dotsOf(t.cards, M.ans, i, function (k, x) { return x === t.cards[k].a; }) + '</div>' +
+      '<div class="speech" aria-live="polite">' + say + '</div>' +
+      (answered ? '<span class="react">' + (right ? '😄' : '😮') + '</span>' : '') + '</div>';
+    var body = scene + (answered ?
+      '<div class="verdict-box ' + (right ? 'ok' : 'ko') + '"><div class="verdict"><span class="ic">' + (right ? '✔' : '✕') + '</span>' + (right ? t.ok : t.ko) + '</div><p>' + (right ? c.ok : c.ko) + '</p></div>' + note + foot(last ? t.done : t.nextCard, 'data-act="myth-next"')
+      : '<div class="choice-row shop-choices"><button class="choice-big myth" data-myth="myth"><span class="k">🙅</span>' + t.deny + '</button><button class="choice-big real" data-myth="reality"><span class="k">👍</span>' + t.affirm + '</button></div>');
+    return stage(guide(!answered ? 'side_question' : right ? 'side_gino' : 'front_normal', bubble, t.gtitle), card(t.eyebrow, t.h, body), true);
   };
 
   V.friction = function () {
     var t = L().friction, f = S.b.fric, all = f.seen.length === 3;
-    var icons = ['tienda', 'pago_efectivo', 'nfc_tap'];
+    var phs = ['pan_cel', 'taqueria', 'casa_cel'];
     var spots = t.spots.map(function (s, i) {
-      return '<button class="spot' + (f.seen.indexOf(i) > -1 ? ' seen' : '') + '" data-spot="' + i + '" aria-expanded="' + (f.open === i) + '">' +
-        '<span class="tile"><img src="' + icon(icons[i]) + '" alt=""><span class="pin-n">' + (f.seen.indexOf(i) > -1 ? '✔' : i + 1) + '</span></span><b>' + s.t + '</b></button>';
+      var seen = f.seen.indexOf(i) > -1, open = f.open === i;
+      return '<button class="spot-ph' + (seen ? ' seen' : '') + (open ? ' open' : '') + '" data-spot="' + i + '" aria-expanded="' + open + '" style="background-image:url(' + photo(phs[i]) + ')">' +
+        '<span class="pin-n">' + (seen ? '✔' : i + 1) + '</span><b>' + s.t + '</b></button>';
     }).join('');
     var pop = '';
     if (f.open !== null) {
@@ -346,44 +358,36 @@
         (f.q !== null ? '<div class="fb ' + (f.q === t.correct ? 'ok' : 'ko') + '" role="status"><b>' + (f.q === t.correct ? '✔' : '✕') + '</b><span>' + t.fb + '</span></div>' + foot(t.cta) : '') + '</div>';
     }
     return stage(guide(all ? 'side_question' : 'front_normal', all ? t.bubbleQ : t.bubble, t.gtitle),
-      card(t.eyebrow, t.h, '<div class="map"><div class="street" aria-hidden="true"></div><div class="spots">' + spots + '</div><p class="map-hint">' + (all ? t.hintDone : t.hint) + '</p></div>' + pop + q), true);
+      card(t.eyebrow, t.h, '<div class="spot-grid">' + spots + '</div><p class="map-hint">' + (all ? t.hintDone : t.hint) + '</p>' + pop + q), true);
   };
 
+  var FLY_PH = ['florista', 'clienta_cel', 'pago_cel', 'cobro_terminal'];
+  var FLY_ORDER = [2, 0, 3, 1]; // orden de la bandeja (barajado fijo)
   V.flywheel = function () {
-    var t = L().flywheel, F = S.b.fly, done = Object.keys(F.placed).length === t.items.length;
-    var tray = t.items.map(function (it, i) {
-      if (F.placed[i]) return '';
-      return '<button class="chip" data-chip="fly" data-i="' + i + '" aria-pressed="' + (F.sel === i) + '">' + it.t + '</button>';
+    var t = L().flywheel, F = S.b.fly, done = F.n === 4, W = [t.w1, t.w2, t.w3, t.w4];
+    var POS = [[50, 6], [94, 50], [50, 94], [6, 50]];
+    var slots = W.map(function (w, k) {
+      var on = k < F.n;
+      return '<div class="fw-slot' + (on ? ' on' : '') + (k === F.n && !done ? ' next' : '') + '" style="left:' + POS[k][0] + '%;top:' + POS[k][1] + '%">' +
+        (on ? '<span class="fw-ph" style="background-image:url(' + photo(FLY_PH[k]) + ')"></span><b>' + w + '</b>' : '<span class="fw-ph empty">' + (k + 1) + '</span>') + '</div>';
     }).join('');
-    function partner(id, title, sub, logo) {
-      var placed = t.items.map(function (it, i) { return F.placed[i] === id ? '<div class="placed"><span>✔</span><span>' + it.t + '</span></div>' : ''; }).join('');
-      return '<button class="partner' + (F.sel !== null ? ' armed' : '') + '" data-drop="fly" data-side="' + id + '" id="drop-fly-' + id + '"' + (F.sel === null ? ' aria-disabled="true"' : '') + '>' +
-        '<h4>' + logo + '<span>' + title + '<small>' + sub + '</small></span></h4>' + placed + '</button>';
-    }
-    var board;
-    if (!done) {
-      board = '<div class="tray">' + tray + '</div><div class="partners">' +
-        partner('clip', t.clip, t.clipS, '<img src="' + A + 'logos/logo_clip_principal.png" alt="">') +
-        partner('ant', t.ant, t.antS, '<span class="mono" aria-hidden="true">🌐</span>') + '</div>' +
-        '<div id="err-fly" aria-live="assertive"></div>' +
-        '<p class="term">' + (F.sel === null ? t.pick : t.arm) + '</p>';
-    } else {
-      board = '<div class="wheel"><svg viewBox="-70 0 440 300" role="img" aria-label="' + t.finalH + ': ' + [t.w1, t.w2, t.w3, t.w4].join(' → ') + '">' +
-        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ce0058"/><stop offset="1" stop-color="#fc4c02"/></linearGradient></defs>' +
-        '<g class="spin"><circle cx="150" cy="150" r="96" fill="none" stroke="url(#g)" stroke-width="8" stroke-dasharray="130 21" stroke-linecap="round"/>' +
-          [0, 90, 180, 270].map(function (a) { return '<path d="M150 46 l10 8 l-10 8z" fill="#fc4c02" transform="rotate(' + (a + 30) + ' 150 150)"/>'; }).join('') + '</g>' +
-        '<circle cx="150" cy="150" r="58" fill="#0f172a" stroke="#334155" stroke-width="2"/>' +
-        '<text x="150" y="146" text-anchor="middle" fill="#fff" font-family="Poppins" font-weight="800" font-size="16">Merchant</text>' +
-        '<text x="150" y="166" text-anchor="middle" fill="#4ade80" font-family="Poppins" font-weight="800" font-size="16">⇄ Consumer</text>' +
-        [[t.w1, 150, 30], [t.w2, 258, 154], [t.w3, 150, 286], [t.w4, 42, 154]].map(function (w, k) {
-          var anchor = k === 1 ? 'start' : k === 3 ? 'end' : 'middle';
-          return '<text x="' + w[1] + '" y="' + w[2] + '" text-anchor="' + anchor + '" fill="#fdba74" font-family="Poppins" font-weight="700" font-size="12.5" paint-order="stroke" stroke="#0f172a" stroke-width="5">' + w[0] + '</text>';
-        }).join('') + '</svg>' +
-        '<div class="wheel-txt"><p class="eyebrow" style="color:var(--success-bright)">✔ Clip + Ant International</p><h3>' + t.finalH + '</h3><p>' + t.final + '</p></div></div>' +
-        '<p class="term">' + t.on + '</p>';
-    }
+    var arcs = [0, 1, 2, 3].map(function (k) {
+      return '<path class="fw-arc' + (k < F.n - 1 || done ? ' on' : '') + '" d="' + ['M175 40 A135 135 0 0 1 310 175', 'M310 175 A135 135 0 0 1 175 310', 'M175 310 A135 135 0 0 1 40 175', 'M40 175 A135 135 0 0 1 175 40'][k] + '" pathLength="100"/>';
+    }).join('');
+    var wheel = '<div class="fw-wheel' + (done ? ' spinning' : '') + '"><svg viewBox="0 0 350 350" aria-hidden="true"><defs><linearGradient id="fwg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ce0058"/><stop offset="1" stop-color="#fc4c02"/></linearGradient></defs>' +
+      '<circle cx="175" cy="175" r="135" class="fw-track"/>' + arcs + '</svg>' +
+      '<div class="fw-hub"><b>Merchant</b><span>⇄</span><b class="c">Consumer</b></div>' + slots + '</div>';
+    var tray = done ? '' : '<div class="fw-tray">' + FLY_ORDER.map(function (k) {
+      if (k < F.n) return '';
+      return '<button class="fw-chip" data-fw="' + k + '"><span class="fw-ph" style="background-image:url(' + photo(FLY_PH[k]) + ')"></span><b>' + W[k] + '</b></button>';
+    }).join('') + '</div><div id="err-fly" aria-live="assertive">' + (F.err ? '<div class="fb ko" role="status"><b>✕</b><span>' + t.errW + '</span></div>' : '') + '</div><p class="term">' + (F.n === 0 ? t.pick0 : t.pickN) + '</p>';
+    var after = !done ? '' : '<div class="fw-final"><h3>' + t.finalH + '</h3><p>' + t.final + '</p></div>' +
+      '<h3 class="sub-h">' + t.allyH + '</h3><div class="allies">' +
+      [['clip', t.clip, t.clipS, '<img src="' + A + 'logos/logo_clip_principal.png" alt="">'], ['ant', t.ant, t.antS, '<span class="mono" aria-hidden="true">🌐</span>']].map(function (p) {
+        return '<div class="ally"><h4>' + p[3] + '<span>' + p[1] + '<small>' + p[2] + '</small></span></h4><ul>' + t.items.filter(function (it) { return it.p === p[0]; }).map(function (it) { return '<li>' + it.t + '</li>'; }).join('') + '</ul></div>';
+      }).join('') + '</div><p class="term">' + t.on + '</p>' + foot(t.cta);
     return stage(guide(done ? 'side_gino' : 'side_question', done ? t.bubbleDone : t.bubble, t.gtitle),
-      card(t.eyebrow, t.h, '<div class="fw">' + board + '</div>' + (done ? foot(t.cta) : '')), true);
+      card(t.eyebrow, t.h, '<div class="fw-stage">' + wheel + tray + '</div>' + after), true);
   };
 
   V.debrief = function () {
@@ -397,9 +401,7 @@
   /* MX · Ruta Express */
   V.mxIntro = function () {
     var t = L().mx, i = L().intro;
-    return stage(guide('front_happy', fill(t.introBubble), i.gtitle), card(t.introEyebrow, t.introH,
-      '<ul class="goals">' + t.g.map(function (g, k) { return '<li><span class="n">' + (k + 1) + '</span><span>' + g + '</span></li>'; }).join('') + '</ul>' +
-      '<button class="btn btn-primary btn-block" data-next>' + i.cta + '</button>'));
+    return stage(guide('front_happy', fill(t.introBubble), i.gtitle), card(t.introEyebrow, t.introH, introBody(t.g, i.cta)), true);
   };
   V.mxStats = function () {
     var t = L().mx;
@@ -455,45 +457,43 @@
   function phone(img, inner) {
     return '<div class="phone"><div class="phone-screen"><img src="' + shot(img) + '" alt="Mi Clip">' + (inner || '') + '</div></div>';
   }
-  V.l3Tour = function () {
-    var t = L().l3, T = S.b.tour, all = T.seen.length === 4, inPay = T.pay > -1;
-    var hots = inPay ? '' : HOT.map(function (h, i) {
-      return '<button class="hotspot' + (T.seen.indexOf(i) > -1 ? ' seen' : '') + (T.open === i ? ' open' : '') + '" data-hot="' + i + '" style="left:' + h.x + '%;top:' + h.y + '%" aria-label="' + t.flows[i].t + '"><span>' + (T.seen.indexOf(i) > -1 ? '✔' : i + 1) + '</span></button>';
-    }).join('');
-    var side;
-    if (inPay) {
-      var p = t.pay[T.pay];
-      side = '<div class="flow-card"><p class="eyebrow">' + t.flows[2].t + ' · ' + t.step + ' ' + (T.pay + 1) + ' ' + t.of + ' ' + PAY.length + '</p><h3>' + p.t + '</h3><p>' + p.d + '</p>' +
-        '<div class="pay-pills">' + t.pay.map(function (x, k) { return '<button class="pp' + (k === T.pay ? ' on' : '') + '" data-pay="' + k + '">' + x.t + '</button>'; }).join('') + '</div>' +
-        '<div class="flow-nav"><button class="btn btn-outline" data-pay="-1">' + t.back + '</button>' + (T.pay < PAY.length - 1 ? '<button class="btn btn-primary" data-pay="' + (T.pay + 1) + '">' + L().ui.next + '</button>' : '') + '</div></div>';
-    } else if (T.open !== null) {
-      var f = t.flows[T.open];
-      side = '<div class="flow-card"><p class="eyebrow">' + (T.open + 1) + ' / 4</p><h3>' + f.t + '</h3><p>' + f.d + '</p>' +
-        (T.open === 2 ? '<button class="btn btn-primary" data-pay="0">' + t.seeFlow + '</button>' : '') + '</div>';
+  /* La tiendita (estilo Paper Trail): personas en la tienda, el teléfono Mi Clip resuelve cada caso */
+  var FLOWOF = [2, 3, 3, 1]; // opción del teléfono -> l3.flows
+  var CUST = [ // posición sobre la escena (%), foto y flujo correcto (= l3.mis[i].c)
+    { x: 17, y: 62, ph: 'clienta_cel' }, { x: 83, y: 30, ph: 'casa_cel' }, { x: 26, y: 24, ph: 'compras_cel' }, { x: 55, y: 52, ph: 'tienda_dueno', host: true }];
+  V.l3Store = function () {
+    var t = L().l3, Z = S.b.store, n = Z.solved.length, all = n === CUST.length;
+    var clock = '<div class="clock"><span>🕘 ' + t.clock + '</span><b>' + t.times[n] + '</b><i style="width:' + (n / CUST.length * 100) + '%"></i></div>';
+    var nb = '<aside class="notebook"><h4>📒 ' + t.notebook + ' <small>' + n + '/4</small></h4>' + (n ? '<ol>' + Z.solved.map(function (i) {
+      var m = t.mis[i]; return '<li><b>' + t.flows[FLOWOF[m.c]].t + '</b><span>' + m.who + ' · ' + t.flows[FLOWOF[m.c]].d + '</span></li>'; }).join('') + '</ol>' : '<p>' + t.nbEmpty + '</p>') + '</aside>';
+    var body;
+    if (Z.open === null) {
+      var ppl = CUST.map(function (c, i) {
+        var done = Z.solved.indexOf(i) > -1, m = t.mis[i];
+        return '<button class="cust' + (done ? ' done' : '') + (c.host ? ' host' : '') + '" data-cust="' + i + '" style="left:' + c.x + '%;top:' + c.y + '%" aria-label="' + m.who + '">' +
+          (c.host ? '' : '<span class="cust-ph" style="background-image:url(' + photo(c.ph) + ')"></span>') + '<span class="cust-tag">' + (done ? '✔ ' : '<i>!</i> ') + m.who + '</span></button>';
+      }).join('');
+      body = '<div class="store-wrap"><div class="store-scene" style="background-image:url(' + photo('tienda_dueno') + ')">' + clock + ppl +
+        '<p class="store-hint">' + (all ? t.sAll : t.sHint) + '</p></div>' + nb + '</div>';
+      if (all) body += '<h3 class="sub-h">' + t.payH + '</h3><div class="pay-strip">' + PAY.map(function (p, k) { return '<figure><div class="phone mini"><div class="phone-screen"><img src="' + shot(p) + '" alt=""></div></div><figcaption><b>' + t.pay[k].t + '</b>' + t.pay[k].d + '</figcaption></figure>'; }).join('') + '</div>' +
+        '<p class="src">' + t.capNote + '</p>' + foot(t.mCta);
     } else {
-      side = '<div class="flow-card hint"><p>👆 ' + t.tHint + '</p></div>';
+      var i = Z.open, m = t.mis[i], c = CUST[i], solved = Z.solved.indexOf(i) > -1, tries = Z.tries[i] || [], wrong = !solved && tries.length > 0;
+      var sheet = '<div class="sheet' + (solved ? ' gone' : '') + '"><p>' + t.ask + '</p>' + t.opts.map(function (o, k) {
+        var cls = tries.indexOf(k) > -1 && k !== m.c ? ' ko' : '';
+        return '<button class="sheet-opt' + cls + '" data-sto="' + k + '" ' + (solved || cls ? 'disabled' : '') + '>' + o + '</button>';
+      }).join('') + '</div>';
+      var screen = solved ? (m.c === 0 ? 'consumer_5_exitoso' : 'consumer_1_home') : 'consumer_1_home';
+      var ov = solved && m.c !== 0 ? '<div class="ok-overlay"><span>✔</span><b>' + t.done + '</b></div>' : '';
+      body = '<button class="back-btn" data-act="store-back">' + t.backStore + '</button>' +
+        '<div class="encounter"><div class="enc-who"><span class="enc-ph" style="background-image:url(' + photo(c.ph) + ')"></span>' +
+        '<div class="speech enc-say"><small>' + m.who + '</small>' + m.q + '</div>' +
+        (solved ? '<div class="fb ok" role="status"><b>✔</b><span>' + m.ok + '</span></div><div class="flow-learn"><p class="eyebrow">' + t.learned + '</p><b>' + t.flows[FLOWOF[m.c]].t + '</b><p>' + t.flows[FLOWOF[m.c]].d + '</p></div>' +
+          '<div class="card-foot"><span></span><button class="btn btn-primary" data-act="store-back">' + (n === CUST.length ? t.sFinish : t.backStore2) + '</button></div>'
+          : wrong ? '<div class="fb ko" role="status"><b>✕</b><span>' + m.ko + '</span></div>' : '<p class="term">' + t.sPick + '</p>') +
+        '</div>' + phone(screen, ov + sheet) + '</div>';
     }
-    var list = '<ol class="flow-list">' + t.flows.map(function (f, i) { return '<li class="' + (T.seen.indexOf(i) > -1 ? 'seen' : '') + '"><span>' + (T.seen.indexOf(i) > -1 ? '✔' : i + 1) + '</span>' + f.t + '</li>'; }).join('') + '</ol>';
-    return stage(guide(all ? 'side_happy' : 'front_normal', all ? t.tDone : t.tBubble, t.gtitle), card(t.tEyebrow, t.tH,
-      '<div class="sim">' + phone(inPay ? PAY[T.pay] : 'consumer_1_home', hots) + '<div class="sim-side">' + side + list + '</div></div>' +
-      '<p class="src">' + t.capNote + '</p>' + (all ? foot(t.tCta) : '')), true);
-  };
-  V.l3Mis = function () {
-    var t = L().l3, M = S.b.mis, i = M.i, m = t.mis[i], solved = M.solved[i], tries = M.tries[i] || [], last = i === t.mis.length - 1;
-    var lastTry = tries[tries.length - 1], wrong = !solved && lastTry !== undefined;
-    var sheet = '<div class="sheet' + (solved ? ' gone' : '') + '"><p>' + t.ask + '</p>' + t.opts.map(function (o, k) {
-      var cls = tries.indexOf(k) > -1 && k !== m.c ? ' ko' : '';
-      return '<button class="sheet-opt' + cls + '" data-mis="' + k + '" ' + (solved || cls ? 'disabled' : '') + '>' + o + '</button>';
-    }).join('') + '</div>';
-    var success = solved ? '<div class="ok-overlay"><span>✔</span><b>' + t.done + '</b></div>' : '';
-    var screen = solved && m.c === 0 ? 'consumer_5_exitoso' : 'consumer_1_home';
-    var dots = t.mis.map(function (_, k) { return '<i class="' + (M.solved[k] ? 'ok' : k === i ? 'on' : '') + '"></i>'; }).join('');
-    var side = '<div class="persona"><span class="av" aria-hidden="true">' + m.av + '</span><div><p class="eyebrow">' + t.mission + ' ' + (i + 1) + ' · ' + m.who + '</p><p class="qtext">' + m.q + '</p></div></div>' +
-      (solved ? '<div class="fb ok" role="status"><b>✔</b><span>' + m.ok + '</span></div>' + foot(last ? t.mCta : t.nextMis, 'data-act="mis-next"')
-        : wrong ? '<div class="fb ko" role="status"><b>✕</b><span>' + m.ko + '</span></div>' : '');
-    return stage(guide(solved ? 'side_gino' : wrong ? 'front_normal' : 'side_question', t.mBubble, t.gtitle), card(t.mEyebrow, t.mH,
-      '<div class="card-foot" style="margin-top:0"><span class="step-count">' + (i + 1) + ' / ' + t.mis.length + '</span><div class="dots" aria-hidden="true">' + dots + '</div></div>' +
-      '<div class="sim">' + phone(screen, (solved && m.c === 0 ? '' : success) + sheet) + '<div class="sim-side" id="mis-side">' + side + '</div></div>'), true);
+    return stage(guide(all ? 'side_gino' : Z.open !== null ? 'side_question' : 'front_happy', all ? t.sDone : t.sBubble, t.gtitle), card(t.sEyebrow, t.sH, body), true);
   };
 
   /* ── Estación 4 · Valida y actúa ──────────────────────── */
@@ -580,11 +580,10 @@
     slot.innerHTML = '<div class="ink-burst"></div>' + stampHTML(i, S.stamps[i], true);
     setTimeout(sfx.stamp, 280);
     setTimeout(function () {
-      var pin = document.getElementById('pin-' + i); pin.classList.add('done'); pin.classList.remove('rec');
-      pin.querySelector('.pin-node').textContent = '✔';
-      var b = pin.querySelector('.stn-badge'); b.className = 'stn-badge b-done'; b.textContent = '✔ ' + L().map.done;
+      ['pin-', 'row-'].forEach(function (pre) { var el = document.getElementById(pre + i); if (!el) return; el.classList.add('done'); el.classList.remove('rec'); var n = el.querySelector('.pin-node,.stn-n'); if (n) n.textContent = '✔'; });
+      var b = document.querySelector('#row-' + i + ' .stn-badge'); if (b) { b.className = 'stn-badge b-done'; b.textContent = '✔ ' + L().map.done; }
       var seg = document.getElementById('seg-' + i); if (seg) seg.classList.add('on');
-      var nx = S.stamps.indexOf(null); if (nx > -1) { var np = document.getElementById('pin-' + nx); if (np) { np.classList.add('rec'); var nb = np.querySelector('.stn-badge'); nb.className = 'stn-badge b-play'; nb.textContent = '● ' + L().map.rec; } }
+      var nx = S.stamps.indexOf(null); if (nx > -1) { ['pin-', 'row-'].forEach(function (pre) { var el = document.getElementById(pre + nx); if (el) el.classList.add('rec'); }); var nb = document.querySelector('#row-' + nx + ' .stn-badge'); if (nb) { nb.className = 'stn-badge b-play'; nb.textContent = '● ' + L().map.rec; } }
       var pp = document.getElementById('pp-stamps'); if (pp) pp.textContent = stampCount() + '/4';
       announce(L().stations[i].stamp + ' ✔');
     }, 750);
@@ -621,6 +620,21 @@
     if (d.go) { sfx.click(); if (d.go === 'map') { S.st = null; } go(d.go); return; }
     if (d.station !== undefined) { sfx.click(); enter(+d.station); return; }
     if ('next' in d) { sfx.click(); next(); return; }
+    if (d.fw !== undefined) {
+      var F1 = S.b.fly, k1 = +d.fw;
+      if (k1 === F1.n) { F1.n++; F1.err = false; award(true, true); if (F1.n === 4) sfx.win(); } else { F1.err = true; award(false, true); var el = b; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+      save(); if (k1 === F1.n - 1 || F1.n === 4) render(); else { var eb = document.getElementById('err-fly'); if (eb) eb.innerHTML = '<div class="fb ko" role="status"><b>✕</b><span>' + L().flywheel.errW + '</span></div>'; }
+      bump(); return;
+    }
+    if (d.cust !== undefined) { S.b.store.open = +d.cust; sfx.click(); save(); render(); window.scrollTo(0, 0); return; }
+    if (d.sto !== undefined) {
+      var Z0 = S.b.store, ci = Z0.open, mm = L().l3.mis[ci], ko = +d.sto;
+      (Z0.tries[ci] = Z0.tries[ci] || []).push(ko);
+      if (ko === mm.c) { Z0.solved.push(ci); award(true, Z0.tries[ci].length === 1); if (Z0.solved.length === 4) sfx.win(); }
+      else { award(false, Z0.tries[ci].length === 1); }
+      save(); render(); bump(); return;
+    }
+    if ('back' in d) { sfx.click(); if (S.step > 0) { S.step--; go('st'); } else { S.st = null; go('map'); } return; }
     if (d.hub) { S.hub = d.hub; save(); sfx.click(); render(); var n = document.getElementById('name'); if (n && !S.name) n.focus(); return; }
     if (d.myth) {
       var t = L().myth, i = S.b.myth.i, ok = d.myth === t.cards[i].a;
@@ -656,6 +670,7 @@
     if (act === 'sound') { S.sound = !S.sound; save(); render(); sfx.click(); return; }
     if (act === 'reset') { var lang = S.lang, snd = S.sound; S = fresh(); S.lang = lang; S.sound = snd; resumable = false; go('checkin'); return; }
     if (act === 'myth-next') { if (S.b.myth.i < 2) { S.b.myth.i++; save(); render(); } else next(); return; }
+    if (act === 'store-back') { S.b.store.open = null; sfx.click(); save(); render(); return; }
     if (act === 'mis-next') { if (S.b.mis.i < 2) { S.b.mis.i++; save(); render(); } else next(); return; }
     if (act === 'perf-show') { S.b.perf.show = true; save(); render(); return; }
     if (act === 'download') { download(); sfx.ok(); return; }
