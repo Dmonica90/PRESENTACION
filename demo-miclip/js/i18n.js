@@ -203,14 +203,15 @@ es: {
     aFound:'{n} de {t} funciones',
     aHint:'> Toca un punto naranja en la pantalla_',
     spots:[
-      ['Saldo disponible','Lo que tienes en Mi Clip, listo para pagar, transferir o retirar. El ojo lo oculta.'],
+      ['Saldo disponible','Lo que tienes en Mi Clip, listo para pagar, transferir o retirar. El ojo lo oculta. Desde tu perfil ves también tus cuentas y tarjetas guardadas.'],
       ['Escanear','Abre la cámara para leer el código QR del Merchant y pagar.'],
-      ['Depositar','Ingresa dinero a Mi Clip por cualquiera de las opciones (Cash In).'],
+      ['Depositar','Ingresa dinero a Mi Clip (Cash In): por transferencia a tu CLABE, en efectivo en tiendas cercanas o con una tarjeta guardada.'],
       ['Transferir','Envía dinero a otras personas: transferencias P2P.'],
       ['Retirar','Saca efectivo de tu saldo: el usuario elige el monto a retirar en la app.'],
       ['Cashback y cupones','Lo que Mi Clip te devuelve por pagar, más cupones de descuento. Aplican TyC.'],
       ['Pagar','El botón central abre las formas de pago: código QR o pago NFC con la tarjeta virtual.'],
-      ['Beneficios','Promociones para el usuario, como el Bono de Bienvenida y «Clipea y Gana».']
+      ['Beneficios','Promociones para el usuario, como el Bono de Bienvenida y «Clipea y Gana».'],
+      ['Recargas y servicios','Recarga tiempo aire y paga luz, internet o TV desde la misma app.']
     ],
     aCta:'Ver un pago completo ➜',
     fBubble:'Así se ve un cobro con <strong>QR dinámico</strong> de punta a punta: primero del lado del <strong>consumidor</strong>, luego del <strong>Merchant</strong>. Recorre los dos flujos.',
@@ -641,14 +642,15 @@ en: {
     aFound:'{n} of {t} features',
     aHint:'> Tap an orange dot on the screen_',
     spots:[
-      ['Available balance','What you have in Mi Clip, ready to pay, transfer or withdraw. The eye icon hides it.'],
+      ['Available balance','What you have in Mi Clip, ready to pay, transfer or withdraw. The eye icon hides it. Your profile also shows your saved accounts and cards.'],
       ['Scan','Opens the camera to read the Merchant\'s QR code and pay.'],
-      ['Deposit','Add money to Mi Clip through any of the options (Cash In).'],
+      ['Deposit','Add money to Mi Clip (Cash In): by transfer to your CLABE, in cash at nearby stores, or with a saved card.'],
       ['Transfer','Send money to other people: P2P transfers.'],
       ['Withdraw','Take cash out of your balance: the user picks the amount in the app.'],
       ['Cashback and coupons','What Mi Clip gives back when you pay, plus discount coupons. T&Cs apply.'],
       ['Pay','The center button opens the payment options: QR code or NFC payment with the virtual card.'],
-      ['Benefits','User promotions, like the Welcome Bonus and «Clipea y Gana».']
+      ['Benefits','User promotions, like the Welcome Bonus and «Clipea y Gana».'],
+      ['Top-ups and bills','Top up mobile airtime and pay electricity, internet or TV from the same app.']
     ],
     aCta:'See a full payment ➜',
     fBubble:'This is a <strong>dynamic QR</strong> payment end to end: first on the <strong>consumer</strong> side, then on the <strong>Merchant</strong> side. Go through both flows.',

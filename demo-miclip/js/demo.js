@@ -2,7 +2,7 @@
    Mapa de itinerario no lineal: 4 estaciones (L1–L4 del Plan Maestro), cada una con sus bloques. */
 (function () {
   'use strict';
-  var KEY = 'pasaporteClipDemo.v4';
+  var KEY = 'pasaporteClipDemo.v5';
   var A = 'assets/';
   var face = function (n) { return A + 'mentor/' + n + '.png'; };
   var icon = function (n) { return A + 'icons/' + n + '.png'; };
@@ -432,7 +432,9 @@
       foot(ext() ? L().l2x.vCta : t.vCta)), true);
   };
   /* ═══ Estación 2 ampliada (CN / AR): producto completo del Innovation Lab ═══ */
-  var XSPOT = [[50, 30], [23, 40], [41, 40], [59, 40], [77, 40], [36, 74], [50, 88], [80, 90]];
+  /* [x, y, ancho %, alto %] del anillo sobre el home; pantallas reales que se muestran al abrir cada punto */
+  var XSPOT = [[50, 19.5, 64, 10.5], [15, 32, 17, 8], [38.3, 32, 17, 8], [61.7, 32, 17, 8], [85, 32, 17, 8], [27, 75.5, 46, 9.5], [50, 89, 17, 8], [89, 93, 16, 7], [18, 87.6, 16, 7]];
+  var XSHOT = [['feat_tarjeta'], ['consumer_3_escanear'], ['feat_depositar'], [], [], [], ['feat_pagar_nfc'], [], ['feat_recarga', 'feat_servicios']];
   var XFLOW = [['consumer_1_home', 'consumer_2_pagar', 'consumer_3_escanear', 'consumer_4_metodo', 'consumer_5_exitoso'],
     ['merchant_1_home', 'merchant_2_cobrar', 'merchant_3_monto', 'merchant_4_opciones', 'merchant_5_qr', 'merchant_6_completo']];
   var XORDER = [2, 0, 1];
@@ -447,7 +449,7 @@
     var t = L().l2, x = L().l2x;
     function panel(side, logo, img, title, desc, items) {
       return '<div class="x-eco x-' + side + '"><div class="x-eco-h"><img class="x-logo" src="' + A + 'logos/' + logo + '" alt=""><b>' + title + '</b></div>' +
-        '<div class="x-eco-b"><img class="x-eco-img" src="' + img + '" alt=""><div><p>' + desc + '</p><ul>' + items.map(function (it) { return '<li>' + it + '</li>'; }).join('') + '</ul></div></div></div>';
+        '<div class="x-eco-b">' + (side === 'c' ? '<div class="phone mini x-eco-phone"><div class="phone-screen"><img src="' + img + '" alt=""></div></div>' : '<img class="x-eco-img" src="' + img + '" alt="">') + '<div><p>' + desc + '</p><ul>' + items.map(function (it) { return '<li>' + it + '</li>'; }).join('') + '</ul></div></div></div>';
     }
     return stage(guide('side_question', x.eBubble, t.gtitle), card(x.eEyebrow, x.eH,
       '<div class="x-eco-row">' + panel('c', 'logo_mi_clip.png', shot('app_home'), x.cTitle, x.cDesc, x.cItems) +
@@ -460,13 +462,14 @@
     var t = L().l2, x = L().l2x, X = S.b.xapp, done = X.seen.length === XSPOT.length;
     var spots = XSPOT.map(function (p, i) {
       var seen = X.seen.indexOf(i) > -1;
-      return '<button class="x-spot' + (seen ? ' seen' : '') + (X.open === i ? ' on' : '') + '" style="left:' + p[0] + '%;top:' + p[1] + '%" data-xspot="' + i + '" aria-label="' + x.spots[i][0] + '"><span>' + (seen ? '✔' : i + 1) + '</span></button>';
+      return '<button class="x-spot' + (seen ? ' seen' : '') + (X.open === i ? ' on' : '') + (p[2] > 30 ? ' wide' : '') + '" style="left:' + p[0] + '%;top:' + p[1] + '%;width:' + p[2] + '%;height:' + p[3] + '%" data-xspot="' + i + '" aria-label="' + x.spots[i][0] + '"><span>' + (seen ? '✔' : i + 1) + '</span></button>';
     }).join('');
     var info = X.open === null ? '<p class="term dark">' + x.aHint + '</p>' :
-      '<div class="x-info"><span class="x-num">' + (X.open + 1) + '</span><div><b>' + x.spots[X.open][0] + '</b><p>' + x.spots[X.open][1] + '</p></div></div>';
+      '<div class="x-info"><span class="x-num">' + (X.open + 1) + '</span><div><b>' + x.spots[X.open][0] + '</b><p>' + x.spots[X.open][1] + '</p>' +
+      (XSHOT[X.open].length ? '<div class="x-info-shots">' + XSHOT[X.open].map(function (n) { return '<div class="phone mini"><div class="phone-screen"><img src="' + shot(n) + '" alt="' + x.spots[X.open][0] + '"></div></div>'; }).join('') + '</div>' : '') + '</div></div>';
     var list = '<ul class="x-found">' + x.spots.map(function (s, i) { return '<li class="' + (X.seen.indexOf(i) > -1 ? 'ok' : '') + '">' + (X.seen.indexOf(i) > -1 ? '✔ ' + s[0] : '· · ·') + '</li>'; }).join('') + '</ul>';
     return stage(guide(done ? 'side_gino' : 'side_question', done ? x.aDone : x.aBubble, t.gtitle), card(x.aEyebrow, x.aH,
-      '<div class="x-app"><div class="x-shot"><img src="' + shot('app_home') + '" alt="Mi Clip">' + spots + '</div>' +
+      '<div class="x-app"><div class="x-shot"><div class="x-shot-in"><img src="' + shot('app_home') + '" alt="Mi Clip">' + spots + '</div></div>' +
       '<div class="x-side"><p class="x-count">' + x.aFound.replace('{n}', X.seen.length).replace('{t}', XSPOT.length) + '</p>' + info + list + '</div></div>' +
       xSrc() + (done ? foot(x.aCta) : '')), 'x');
   };
