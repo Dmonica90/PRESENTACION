@@ -81,7 +81,7 @@ es: {
     bubble:'Recorre la calle: toca los <strong>3 puntos</strong> para descubrir dónde está la fricción al pagar… y dónde está nuestra oportunidad.',
     bubbleQ:'Ya viste el mapa completo. Una pregunta antes de continuar 👇',
     gtitle:'Bloque 1.2 · <span class="hl">Mapa de fricción</span>',
-    eyebrow:'Bloque 1.2 · Mapa de fricción', h:'¿Dónde duele pagar en México?',
+    eyebrow:'Bloque 1.2 · Mapa de fricción', h:'¿Dónde se complica pagar en México?',
     hint:'> Explora los 3 puntos del mapa_', hintDone:'> Mapa completo. Pregunta desbloqueada_',
     fr:'Fricción', op:'Oportunidad',
     spots:[
@@ -115,7 +115,7 @@ es: {
   },
   debrief: {
     bubble:'Buen trabajo, <strong>{name}</strong>. Esto es <strong>lo que hizo la diferencia</strong> en esta estación.',
-    gtitle:'Cierre · <span class="hl">Estación 1</span>',
+    gtitle:'Cierre · <span class="hl">Estación {n}</span>',
     eyebrow:'Debrief', h:'Lo que hizo la diferencia',
     k:['Digitalizar los pagos cotidianos reduce la dependencia del efectivo en México.','En México nuestro competidor es el efectivo: cada flujo debe ser más rápido y confiable que pagar en efectivo.','La unión entre la red de comercios de Clip y la experiencia global de Ant International impulsa nuestro Flywheel.'],
     tOk:'aciertos al primer intento', tPts:'puntos', tStreak:'mejor racha',
@@ -126,6 +126,151 @@ es: {
     finalP:'Lunes. Misma tienda de barrio. Pagaste tu café con Mi Clip en segundos. ☕',
     h:'¡Lo lograste, {name}!', score:'Estación 1 sellada con <strong style="color:#fff">{pts} pts</strong>.',
     again:'Probar con otro Hub', next:'Estación 2 · Próximamente'
+  },
+  map: {
+    bubble:'Este es tu itinerario, <strong>{name}</strong>: <strong>4 estaciones</strong> conectadas MX · CN · AR. Elige por dónde empezar; te recomiendo la que pulsa. Cada reto superado gana su <strong>sello</strong>.',
+    bubbleOne:'¡Sello ganado! La ruta hacia tu siguiente destino ya está trazada. ¿A dónde vas ahora?',
+    bubbleAll:'<strong>¡Pasaporte completo, {name}!</strong> Las 4 estaciones están selladas.',
+    gtitle:'Tu itinerario <span class="hl">MX · CN · AR</span>',
+    legend:'Toca una estación para entrar', rec:'Recomendada', play:'En juego', done:'Sellada', replay:'Repetir',
+    complete:'Ver mi pasaporte completo 🏆', stampsOf:'sellos'
+  },
+  video: {
+    bubble:'Antes del reto: si te unes desde <strong>China o Argentina</strong>, mira cómo se vive el pago en México. Este contexto es la base de todo Consumer.',
+    gtitle:'Contexto · <span class="hl">México en video</span>',
+    eyebrow:'Lección 1 · Contexto México', h:'Así se paga en México',
+    lead:'Dos videos cortos para entender el mercado donde opera Mi Clip.',
+    v:[ { t:'Clip | Hecho en México', s:'Secretaría de Economía' }, { t:'Ruta Clip del Taco: negocios con sabor a México', s:'Clip' } ],
+    clip:'Video Clip · Contexto México', clipS:'Pendiente: archivo de Documentos / clip_art',
+    play:'Reproducir', open:'Abrir en YouTube ↗', offline:'Si el video no carga aquí, ábrelo en YouTube.',
+    cta:'Al reto Mito vs. Realidad ➜'
+  },
+  l2: {
+    gtitle:'Estación 2 · <span class="hl">Comprende</span>',
+    vBubble:'Ahora sí: el producto. Así definimos <strong>Mi Clip</strong> en una sola idea.',
+    vEyebrow:'Bloque 2.0 · Propuesta de valor', vH:'¿Qué es Mi Clip?',
+    value:'<strong>Mi Clip</strong> es la experiencia digital enfocada en consumidores dentro del ecosistema Clip. Permite pagar, transferir dinero, hacer recargas y pagar servicios desde el celular de forma simple, segura y sin fricciones. Mientras nuestra unidad de Merchant ayuda a los negocios a vender más, Consumer lleva esa misma simplicidad a quienes compran todos los días.',
+    vCta:'Al Clasificador de Valor ➜',
+    sBubble:'Clasifica cada beneficio según a quién impacta directamente. <strong>Toca la tarjeta</strong> y luego <strong>toca la columna</strong>. Acierto <strong>+50</strong>, error <strong>−15</strong>.',
+    sDone:'<strong>¡Ecosistema dominado!</strong> Lo que gana uno, lo gana el otro.',
+    sEyebrow:'Bloque 2.1 · Clasificador de Valor', sH:'¿Consumidor o Comercio Clip?',
+    sInstr:'Clasifica cada beneficio según a quién impacta directamente: Consumidores o Comercios Clip.',
+    cons:'Consumidores', merch:'Comercios Clip',
+    items:[
+      { t:'Pagar rápido en comercios físicos y digitales sin depender del efectivo.', a:'c' },
+      { t:'Atraer nuevos clientes que buscan pagar desde su celular.', a:'m' },
+      { t:'Resolver recargas, servicios y transferencias en un solo lugar.', a:'c' },
+      { t:'Cobrar de forma ágil y segura dentro del mismo ecosistema Clip.', a:'m' },
+      { t:'Contar con una experiencia clara respaldada por una marca conocida en México.', a:'c' },
+      { t:'Fortalecer la relación diaria con compradores frecuentes.', a:'m' }
+    ],
+    sErr:'Ese beneficio impacta directamente al otro lado del ecosistema. Inténtalo de nuevo.',
+    pick:'> Selecciona un beneficio_', arm:'> Ahora toca la columna correcta_',
+    sCta:'A los Dilemas de Cultura ➜',
+    dBubble:'<strong>Ponlo en práctica:</strong> resuelve estos dos escenarios aplicando nuestros valores oficiales.',
+    dEyebrow:'Bloque 2.2 · Dilemas de Cultura', dH:'Nuestros Valores en Acción',
+    values:['We OBSESS ...over our users','We ADAPT ...to embrace ambiguity and drive change','We SHARE ...early, often and honestly','We are TRUSTWORTHY ...of doing what is right, anytime, anywhere'],
+    dil:[
+      { q:'En pruebas con personas usuarias en México, el 40% abandona el registro de Mi Clip en el paso 3 porque pide demasiados datos. El lanzamiento es en 10 días. ¿Qué propones?',
+        o:['Mantener el flujo actual para no cambiar la fecha y revisarlo el próximo trimestre.','Eliminar pasos innecesarios pensando en las personas usuarias en México y ajustar el flujo con base en datos antes de escalar.','Agregar un texto largo que explique cómo llenar el paso 3.'], c:1,
+        ok:'Correcto. Esta decisión refleja We OBSESS ...over our users (eliminamos pasos innecesarios para personas reales en México) y We ADAPT ...to embrace ambiguity and drive change (ajustamos el rumbo con base en datos).',
+        ko:'Mantener pasos complejos o agregar más texto aumenta el abandono. Para aplicar We OBSESS ...over our users y We ADAPT ...to embrace ambiguity and drive change, simplifica el flujo usando los datos de las pruebas.' },
+      { q:'Al terminar tu jornada detectas un posible riesgo en la protección de datos de un módulo nuevo. Tu contraparte en otro huso horario (China, México o Argentina) inicia su día en 4 horas. ¿Cómo actúas?',
+        o:['Esperar a la reunión semanal para comentarlo en vivo.','Enviar un mensaje breve diciendo que hay un detalle pendiente sin dar contexto.','Documentar el bloqueo hoy mismo con contexto completo en el canal oficial y priorizar la protección de datos y el cumplimiento antes de avanzar.'], c:2,
+        ok:'Correcto. Así aplicas We SHARE ...early, often and honestly (compartes contexto y bloqueos a tiempo entre regiones) y We are TRUSTWORTHY ...of doing what is right, anytime, anywhere (proteges la información de las personas usuarias con integridad y cumplimiento).',
+        ko:'Esperar o enviar mensajes sin contexto retrasa al equipo en otros husos horarios y pone en riesgo la confianza. Comparte el contexto completo de inmediato y prioriza la protección de datos.' }
+    ]
+  },
+  l3: {
+    gtitle:'Estación 3 · <span class="hl">Aplica</span>',
+    tBubble:'Este es <strong>Mi Clip</strong>. Toca los <strong>4 puntos</strong> de la pantalla para recorrer sus flujos clave.',
+    tDone:'¡Recorrido completo! Ahora, a resolver casos reales en la calle.',
+    tEyebrow:'Bloque 3.1 · Fase A · Recorrido guiado', tH:'Los 4 flujos clave de Mi Clip',
+    tHint:'Toca un punto de la pantalla',
+    flows:[
+      { t:'Registro y activación', d:'Creación rápida de cuenta desde el celular sin trámites complejos.' },
+      { t:'Fondeo y gestión de saldo', d:'Opciones prácticas para agregar fondos y revisar movimientos en tiempo real.' },
+      { t:'Pagos cotidianos (NFC —pago sin contacto— y comercios)', d:'Pago ágil desde el celular en comercios aliados con terminal Clip.' },
+      { t:'Transferencias y servicios del día a día', d:'Envío de dinero, recargas telefónicas y pago de servicios básicos desde la misma aplicación.' }
+    ],
+    seeFlow:'▶ Ver el flujo real de pago', step:'Paso', of:'de', back:'← Inicio',
+    pay:[
+      { t:'Pagar', d:'Pago sin contacto (NFC) o Escanear QR: el botón central abre las formas de pago.' },
+      { t:'Escanear QR', d:'La cámara lee el QR dinámico del comercio, que ya trae el monto.' },
+      { t:'Método de pago', d:'Confirmas con qué saldo pagas.' },
+      { t:'¡Listo!', d:'Pago confirmado. El comercio recibe la notificación al instante.' }
+    ],
+    capNote:'Capturas reales de Mi Clip (Clip Design System). Validar autorización y que no muestren datos personales reales.',
+    tCta:'A las 3 misiones en la calle ➜',
+    mBubble:'<strong>Ponlo en práctica:</strong> selecciona en la pantalla de Mi Clip el flujo que resuelve cada situación.',
+    mEyebrow:'Bloque 3.2 · Fase B · Misiones', mH:'3 misiones en la calle', mission:'Misión', ask:'¿Qué flujo usas?',
+    opts:['Pagos cotidianos','Servicios y recargas','Transferencias','Fondeo y saldo'],
+    mis:[
+      { who:'Sofía', av:'☕', q:'Sofía compra café y pan en una tienda de barrio con terminal Clip, pero no lleva efectivo.', c:0,
+        ok:'Correcto. Sofía paga desde su celular en segundos sin buscar un cajero automático.', ko:'Ese flujo no procesa pagos presenciales. Selecciona Pagos cotidianos para pagar en una terminal Clip.' },
+      { who:'Carlos', av:'💡', q:'Carlos necesita pagar su recibo de luz y recargar saldo en su teléfono antes de salir de casa.', c:1,
+        ok:'Correcto. Carlos resuelve ambas tareas en minutos desde Mi Clip, sin hacer filas.', ko:'Ese módulo no incluye recibos ni tiempo aire. Selecciona Servicios y recargas dentro de Transferencias y servicios.' },
+      { who:'Ana', av:'💸', q:'Ana necesita enviar dinero a su hermano para un gasto imprevisto.', c:2,
+        ok:'Correcto. Con la función de transferencia de Mi Clip, el dinero llega al instante.', ko:'Ese flujo no envía dinero entre personas. Selecciona Transferencias para hacer un envío inmediato.' }
+    ],
+    done:'¡Resuelto!', retry:'Intenta otro flujo', nextMis:'Siguiente misión ➜', mCta:'Ver mi resultado ➜'
+  },
+  l4: {
+    gtitle:'Estación 4 · <span class="hl">Valida y actúa</span>',
+    wBubble:'Resuelve estos <strong>3 escenarios</strong> aplicando nuestra estructura regional y nuestros acuerdos de colaboración (<strong>Ways of Working</strong> o WOW).',
+    wEyebrow:'Bloque 4.1 · Simulador', wH:'¿A quién acudes?',
+    who:[
+      { tag:'Estructura regional', q:'Necesitas validar la arquitectura tecnológica y capacidades globales de una nueva función de la billetera. ¿Con qué equipo trabajas este tema?', o:['Consumer México','Consumer China','People / PBP'], c:1,
+        f:'Consumer China enfoca el desarrollo de producto, arquitectura tecnológica y plataforma; Consumer México lidera operación local, negocio, alianzas y crecimiento; Consumer Argentina integra talento regional en equipos multifuncionales; y People / PBP apoya integración, cultura, herramientas y desarrollo.' },
+      { tag:'Ventanas de traslape', q:'Tienes una decisión clave que involucra a México, Argentina y China, además de tres actualizaciones rutinarias de estatus. ¿Cómo usas la ventana de traslape entre husos horarios?', o:['Agendar una reunión larga para revisar en vivo la decisión y las tres actualizaciones.','Usar la ventana de traslape para la decisión clave y documentar por escrito los avances y acuerdos del resto.'], c:1,
+        f:'Reservar las ventanas de traslape para decisiones clave y documentar avances por escrito permite que cada región avance sin esperar una llamada.' },
+      { tag:'Comunicación asíncrona', q:'Al cerrar tu jornada necesitas un insumo de un equipo en otro huso horario. ¿Cuál mensaje sigue nuestro acuerdo de comunicación asíncrona (trabajo en horarios distintos)?', o:['“Hola, ¿tienes 5 minutos mañana para revisar un tema de la app?”','“Hola equipo: necesito validar el flujo X para el lanzamiento (por qué importa). Adjunto el enlace y los detalles. ¿Podemos recibir comentarios antes del jueves a las 10:00 AM CDMX?”'], c:1,
+        f:'Incluir el contexto completo desde el primer mensaje (qué necesitas, por qué importa y para cuándo) en el canal oficial evita retrasos entre husos horarios.' }
+    ],
+    pBubbleCn:'Este bloque es <strong>para ti</strong>: como te unes desde China, revisa los lineamientos de Performance de tu equipo.',
+    pBubble:'Este bloque es <strong>exclusivo de Consumer China</strong>. Puedes avanzar directamente a la evaluación.',
+    pEyebrow:'Bloque 4.2 · Briefing estratégico', pH:'Lineamientos de Performance',
+    pTag:'Bloque reservado · Exclusivo Consumer China',
+    pText:'Si te unes a Consumer desde China, revisa a continuación los criterios, tiempos de evaluación y ciclos de Performance aplicables a tu equipo.',
+    pBridge:'(Si te unes desde México o Argentina, puedes avanzar directamente a la sección Comprueba lo que aprendiste).',
+    pSlot:'[INSERTAR AQUÍ EL CONTENIDO OFICIAL DE PERFORMANCE PARA CHINA]',
+    pShow:'Ver el bloque de todos modos', pCta:'A Comprueba lo que aprendiste ➜',
+    eBubble:'<strong>Evaluación final: El Reto de Lanzamiento.</strong> 3 casos que integran negocio, app y WOW.',
+    eEyebrow:'Bloque 4.3 · Comprueba lo que aprendiste', eH:'El Reto de Lanzamiento', case:'Caso',
+    ev:[
+      { tag:'Mercado mexicano', q:'Una persona nueva en tu equipo pregunta por qué priorizamos eliminar pasos en el primer pago con Mi Clip si otras aplicaciones piden formularios más largos. ¿Cuál es la respuesta correcta?', o:['Porque buscamos reemplazar las terminales físicas de los comercios Clip.','Porque en México nuestro reto principal es facilitar los pagos digitales cotidianos para reducir la dependencia del efectivo.','Porque Mi Clip ofrece únicamente créditos empresariales.'], c:1,
+        f:'En México el efectivo sigue dominando las compras diarias; Mi Clip ofrece una experiencia simple y confiable para pagar desde el celular.' },
+      { tag:'Efecto Flywheel', q:'En una reunión se propone operar Merchant y Consumer de forma totalmente separada. ¿Por qué esto afectaría nuestra estrategia?', o:['Porque solo los comercios en China y Argentina aceptan Mi Clip.','Porque perderíamos el efecto Flywheel: más comercios Clip hacen más útil Mi Clip para los usuarios, y más usuarios usando Mi Clip generan más ventas para los comercios.','Porque los consumidores no utilizan Mi Clip en comercios físicos.'], c:1,
+        f:'Nuestra red de comercios en México y la tecnología de billetera digital se refuerzan mutuamente para hacer crecer todo el ecosistema.' },
+      { tag:'Colaboración global (WOW)', q:'Al colaborar entre México, China y Argentina, ¿cuál es una práctica esencial de Ways of Working?', o:['Esperar siempre a una reunión en vivo para compartir avances o dudas.','Enviar mensajes breves sin contexto para ahorrar tiempo.','Documentar acuerdos y contexto completo por escrito para facilitar el trabajo asíncrono entre husos horarios.'], c:2,
+        f:'Compartir el contexto completo por escrito permite que el equipo en otros husos horarios avance con claridad al iniciar su jornada.' }
+    ],
+    kBubble:'Último paso, <strong>{name}</strong>: tus puntos clave y tu plan de acción. Marca lo que vas a hacer y descárgalo.',
+    kEyebrow:'Bloque 4.4 · Resumen y Plan de Acción', kH:'Puntos clave y tu siguiente paso',
+    kTitle:'Puntos clave',
+    k:['Digitalizar los pagos cotidianos reduce la dependencia del efectivo en México.','La unión entre la red de comercios de Clip y la experiencia global de Ant International impulsa nuestro Flywheel.','La comunicación asíncrona con contexto completo conecta a México, China y Argentina.'],
+    nTitle:'Tu siguiente paso', req:'Requerido', recm:'Recomendado',
+    steps:[
+      { t:'Firma tu Community Book anual.', r:1 },
+      { t:'Completa tus cursos obligatorios de cumplimiento y ciberseguridad.', r:1 },
+      { t:'Guarda el Consumer Starter Kit como guía de consulta rápida.', r:0 },
+      { t:'Prepárate para tu Mesa de café con líderes al cumplir tu primer mes.', r:0 }
+    ],
+    dl:'⬇ Descargar mi plan', dlName:'mi-plan-de-accion-clip.txt', dlHead:'Mi Plan de Acción · Onboarding Consumer Mi Clip',
+    win:'¡Lo lograste!', kNeed:'Marca los pasos requeridos para sellar', kCta:'Sellar mi pasaporte 🔏'
+  },
+  deb: [
+    { k:['Digitalizar los pagos cotidianos reduce la dependencia del efectivo en México.','En México nuestro competidor es el efectivo: cada flujo debe ser más rápido y confiable que pagar en efectivo.','La unión entre la red de comercios de Clip y la experiencia global de Ant International impulsa nuestro Flywheel.'] },
+    { k:['Mi Clip lleva a quienes compran todos los días la misma simplicidad que Merchant da a los negocios.','Consumidores y Comercios Clip ganan dentro del mismo ecosistema.','Los valores se viven en decisiones: menos pasos para las personas usuarias y contexto completo entre regiones.'] },
+    { k:['Cuatro flujos resuelven el día a día: registro, fondeo, pagos cotidianos y transferencias y servicios.','Cada situación tiene su flujo: pagar en tienda, pagar servicios y recargas, o transferir.','Si pagar digital es más rápido que el efectivo, la persona se queda con Mi Clip.'] }
+  ],
+  done: {
+    bubble:'<strong>{name}</strong>, completaste las 4 estaciones. Bienvenida y bienvenido oficialmente a Consumer.',
+    gtitle:'Pasaporte <span class="hl">completo</span>',
+    eyebrow:'Cierre · Onboarding Consumer', h:'¡Lo lograste, {name}!',
+    lead:'Tus 4 sellos, tu puntaje y tu ruta MX · CN · AR completa.',
+    pass:'Aprobado', fail:'Por reforzar', min:'Mínimo 80% de aciertos al primer intento',
+    map:'Volver al mapa', again:'Probar con otro Hub'
   },
   mx: {
     introBubble:'Ya conoces México mejor que nadie, <strong>{name}</strong>. Te ahorramos el contexto: vamos directo a <strong>los números que hacen a Clip diferente</strong>.',
@@ -232,10 +377,10 @@ en: {
     hubNote:{ cn:'🇨🇳 From China: digital wallets are part of daily life there. In Mexico, the challenge is to beat cash.', ar:'🇦🇷 From Argentina: digital wallets are used every day there. In Mexico, the challenge is to beat cash.' }
   },
   friction: {
-    bubble:'Walk down the street: tap the <strong>3 points</strong> to discover where paying hurts… and where our opportunity is.',
+    bubble:'Walk down the street: tap the <strong>3 points</strong> to discover where paying gets complicated… and where our opportunity is.',
     bubbleQ:'You have seen the whole map. One question before you continue 👇',
     gtitle:'Block 1.2 · <span class="hl">Friction map</span>',
-    eyebrow:'Block 1.2 · Friction map', h:'Where does paying hurt in Mexico?',
+    eyebrow:'Block 1.2 · Friction map', h:'Where is paying harder in Mexico?',
     hint:'> Explore the 3 points on the map_', hintDone:'> Map complete. Question unlocked_',
     fr:'Friction', op:'Opportunity',
     spots:[
@@ -269,7 +414,7 @@ en: {
   },
   debrief: {
     bubble:'Great work, <strong>{name}</strong>. This is <strong>what made the difference</strong> at this station.',
-    gtitle:'Wrap-up · <span class="hl">Station 1</span>',
+    gtitle:'Wrap-up · <span class="hl">Station {n}</span>',
     eyebrow:'Debrief', h:'What made the difference',
     k:['Digitizing everyday payments reduces reliance on cash in Mexico.','In Mexico our competitor is cash: every flow must be faster and more trustworthy than paying in cash.','Combining Clip\'s merchant network with Ant International\'s global expertise powers our Flywheel.'],
     tOk:'first-try answers', tPts:'points', tStreak:'best streak',
@@ -280,6 +425,151 @@ en: {
     finalP:'Monday. Same neighborhood store. You paid for your coffee with Mi Clip in seconds. ☕',
     h:'You did it, {name}!', score:'Station 1 stamped with <strong style="color:#fff">{pts} pts</strong>.',
     again:'Try another Hub', next:'Station 2 · Coming soon'
+  },
+  map: {
+    bubble:'This is your itinerary, <strong>{name}</strong>: <strong>4 stations</strong> connected MX · CN · AR. Choose where to start; I recommend the one that is pulsing. Each challenge you complete earns its <strong>stamp</strong>.',
+    bubbleOne:'Stamp earned! The route to your next destination is ready. Where to next?',
+    bubbleAll:'<strong>Passport complete, {name}!</strong> All 4 stations are stamped.',
+    gtitle:'Your itinerary <span class="hl">MX · CN · AR</span>',
+    legend:'Tap a station to enter', rec:'Recommended', play:'In play', done:'Stamped', replay:'Replay',
+    complete:'See my complete passport 🏆', stampsOf:'stamps'
+  },
+  video: {
+    bubble:'Before the challenge: if you are joining from <strong>China or Argentina</strong>, see how people pay in Mexico. This context is the foundation of Consumer.',
+    gtitle:'Context · <span class="hl">Mexico on video</span>',
+    eyebrow:'Lesson 1 · Mexico context', h:'How people pay in Mexico',
+    lead:'Two short videos to understand the market where Mi Clip operates.',
+    v:[ { t:'Clip | Made in Mexico', s:'Mexico\'s Ministry of Economy' }, { t:'Clip Taco Route: businesses with a taste of Mexico', s:'Clip' } ],
+    clip:'Clip video · Mexico context', clipS:'Pending: file from Documents / clip_art',
+    play:'Play', open:'Open on YouTube ↗', offline:'If the video does not load here, open it on YouTube.',
+    cta:'To the Myth vs. Reality challenge ➜'
+  },
+  l2: {
+    gtitle:'Station 2 · <span class="hl">Understand</span>',
+    vBubble:'Now, the product. This is how we define <strong>Mi Clip</strong> in one idea.',
+    vEyebrow:'Block 2.0 · Value proposition', vH:'What is Mi Clip?',
+    value:'<strong>Mi Clip</strong> is the consumer-focused digital experience within the Clip ecosystem. It lets people pay, transfer money, buy mobile top-ups, and pay bills from their mobile phone simply, safely, and without friction. While our Merchant unit helps businesses sell more, Consumer brings that same simplicity to everyday buyers.',
+    vCta:'To the Value Sorter ➜',
+    sBubble:'Sort each benefit based on who it directly impacts. <strong>Tap the card</strong>, then <strong>tap the column</strong>. Correct <strong>+50</strong>, wrong <strong>−15</strong>.',
+    sDone:'<strong>Ecosystem mastered!</strong> What one side gains, the other gains too.',
+    sEyebrow:'Block 2.1 · Value Sorter', sH:'Consumer or Clip Merchant?',
+    sInstr:'Sort each benefit based on who it directly impacts: Consumers or Clip Merchants.',
+    cons:'Consumers', merch:'Clip Merchants',
+    items:[
+      { t:'Pay quickly at physical and digital merchants without relying on cash.', a:'c' },
+      { t:'Attract new customers looking to pay from their mobile phone.', a:'m' },
+      { t:'Complete top-ups, utility bills, and transfers in one place.', a:'c' },
+      { t:'Get paid quickly and securely within the same Clip ecosystem.', a:'m' },
+      { t:'Rely on a clear experience backed by a trusted brand in Mexico.', a:'c' },
+      { t:'Strengthen everyday relationships with repeat buyers.', a:'m' }
+    ],
+    sErr:'That benefit directly impacts the other side of the ecosystem. Try again.',
+    pick:'> Select a benefit_', arm:'> Now tap the right column_',
+    sCta:'To the Culture Dilemmas ➜',
+    dBubble:'<strong>Put it into practice:</strong> solve these two scenarios by applying our official values.',
+    dEyebrow:'Block 2.2 · Culture Dilemmas', dH:'Our Values in Action',
+    values:['We OBSESS ...over our users','We ADAPT ...to embrace ambiguity and drive change','We SHARE ...early, often and honestly','We are TRUSTWORTHY ...of doing what is right, anytime, anywhere'],
+    dil:[
+      { q:'In tests with users in Mexico, 40% leave the Mi Clip sign-up at Step 3 because it asks for too much data. Launch is in 10 days. What do you propose?',
+        o:['Keep the current flow to protect the date and review it next quarter.','Remove unnecessary steps with users in Mexico in mind and adjust the flow based on data before scaling.','Add a long text guide explaining how to complete Step 3.'], c:1,
+        ok:'Correct. This decision reflects We OBSESS ...over our users (removing unnecessary steps for real people in Mexico) and We ADAPT ...to embrace ambiguity and drive change (adjusting course based on data).',
+        ko:'Keeping complex steps or adding more text increases drop-off. To apply We OBSESS ...over our users and We ADAPT ...to embrace ambiguity and drive change, simplify the flow using test data.' },
+      { q:'At the end of your workday, you find a potential data protection risk in a new module. Your counterpart in another time zone (China, Mexico, or Argentina) starts their day in 4 hours. How do you act?',
+        o:['Wait for the weekly meeting to share it live.','Send a short message mentioning a pending issue without context.','Document the blocker today with full context in the official channel and prioritize data protection and compliance before moving forward.'], c:2,
+        ok:'Correct. This applies We SHARE ...early, often and honestly (sharing context and blockers early across regions) and We are TRUSTWORTHY ...of doing what is right, anytime, anywhere (protecting user information with integrity and compliance).',
+        ko:'Waiting or sending messages without context delays teams in other time zones and puts trust at risk. Share full context right away and prioritize data protection.' }
+    ]
+  },
+  l3: {
+    gtitle:'Station 3 · <span class="hl">Apply</span>',
+    tBubble:'This is <strong>Mi Clip</strong>. Tap the <strong>4 points</strong> on the screen to explore its core flows.',
+    tDone:'Tour complete! Now, let\'s solve real cases on the street.',
+    tEyebrow:'Block 3.1 · Phase A · Guided tour', tH:'Mi Clip\'s 4 core flows',
+    tHint:'Tap a point on the screen',
+    flows:[
+      { t:'Sign-up and Activation', d:'Fast account creation from a mobile phone without complex paperwork.' },
+      { t:'Funding and Balance Management', d:'Practical options to add funds and check transactions in real time.' },
+      { t:'Everyday Payments (NFC —contactless payment— and merchants)', d:'Fast mobile payment at partner merchants with a Clip terminal.' },
+      { t:'Transfers and Daily Services', d:'Money transfers, mobile top-ups, and utility bill payments from the same app.' }
+    ],
+    seeFlow:'▶ See the real payment flow', step:'Step', of:'of', back:'← Home',
+    pay:[
+      { t:'Pay', d:'Contactless (NFC) or Scan QR: the center button opens the payment options.' },
+      { t:'Scan QR', d:'The camera reads the merchant\'s dynamic QR, which already includes the amount.' },
+      { t:'Payment method', d:'You confirm which balance you pay with.' },
+      { t:'Done!', d:'Payment confirmed. The merchant is notified instantly.' }
+    ],
+    capNote:'Real Mi Clip screenshots (Clip Design System). Confirm authorization and that no real personal data is shown.',
+    tCta:'To the 3 street missions ➜',
+    mBubble:'<strong>Put it into practice:</strong> select the Mi Clip flow on screen that solves each situation.',
+    mEyebrow:'Block 3.2 · Phase B · Missions', mH:'3 Everyday Scenarios', mission:'Mission', ask:'Which flow do you use?',
+    opts:['Everyday Payments','Bills and top-ups','Transfers','Funding and balance'],
+    mis:[
+      { who:'Sofía', av:'☕', q:'Sofía buys coffee and bread at a neighborhood store with a Clip terminal, but she has no cash.', c:0,
+        ok:'Correct. Sofía pays from her phone in seconds without looking for an ATM.', ko:'That flow does not process in-store payments. Select Everyday Payments to pay at a Clip terminal.' },
+      { who:'Carlos', av:'💡', q:'Carlos needs to pay his electricity bill and top up his mobile phone before leaving home.', c:1,
+        ok:'Correct. Carlos completes both tasks in minutes in Mi Clip, without waiting in line.', ko:'That module does not cover bills or top-ups. Select Bills and top-ups under Transfers and Daily Services.' },
+      { who:'Ana', av:'💸', q:'Ana needs to send money to her brother for an unexpected expense.', c:2,
+        ok:'Correct. With Mi Clip\'s transfer feature, the money arrives right away.', ko:'That flow does not send money between people. Select Transfers to send money right away.' }
+    ],
+    done:'Solved!', retry:'Try another flow', nextMis:'Next mission ➜', mCta:'See my result ➜'
+  },
+  l4: {
+    gtitle:'Station 4 · <span class="hl">Validate & act</span>',
+    wBubble:'Solve these <strong>3 scenarios</strong> using our regional structure and our <strong>Ways of Working</strong> (WOW) agreements.',
+    wEyebrow:'Block 4.1 · Simulator', wH:'Who do you go to?',
+    who:[
+      { tag:'Regional Structure', q:'You need to validate the tech architecture and global platform capabilities for a new wallet feature. Which team do you work with?', o:['Consumer Mexico','Consumer China','People / PBP'], c:1,
+        f:'Consumer China focuses on product development, tech architecture, and platform; Consumer Mexico leads local operations, business, partnerships, and growth; Consumer Argentina embeds regional talent across cross-functional teams; and People / PBP supports onboarding, culture, tools, and development.' },
+      { tag:'Time Zone Overlap Windows', q:'You have a key decision involving Mexico, Argentina, and China, plus three routine status updates. How do you use the time zone overlap window?', o:['Schedule a long meeting to review the decision and all three updates live.','Use the overlap window for the key decision and document progress and agreements for the rest in writing.'], c:1,
+        f:'Reserving overlap windows for key decisions and documenting updates in writing lets each region move forward without waiting for a call.' },
+      { tag:'Asynchronous Communication', q:'At the end of your workday, you need input from a team in another time zone. Which message follows our asynchronous communication agreement (working across different schedules)?', o:['“Hi, do you have 5 minutes tomorrow to review an app topic?”','“Hi team: I need to validate Flow X for launch (why it matters). Here is the link and details. Can we receive feedback by Thursday at 10:00 AM CDMX?”'], c:1,
+        f:'Sharing full context in your first message (what you need, why it matters, and by when) in the official channel prevents delays across time zones.' }
+    ],
+    pBubbleCn:'This block is <strong>for you</strong>: since you are joining from China, review your team\'s Performance guidelines.',
+    pBubble:'This block is <strong>Consumer China only</strong>. You may skip directly to the knowledge check.',
+    pEyebrow:'Block 4.2 · Strategic briefing', pH:'Performance Guidelines',
+    pTag:'Reserved block · Consumer China Only',
+    pText:'If you are joining Consumer from China, review the evaluation criteria, timelines, and Performance cycles applicable to your team below.',
+    pBridge:'(If you are joining from Mexico or Argentina, you may skip directly to Check your understanding).',
+    pSlot:'[INSERT OFFICIAL CHINA PERFORMANCE CONTENT HERE]',
+    pShow:'Show the block anyway', pCta:'To Check your understanding ➜',
+    eBubble:'<strong>Final assessment: The Launch Challenge.</strong> 3 cases that integrate business, app, and WOW.',
+    eEyebrow:'Block 4.3 · Check your understanding', eH:'The Launch Challenge', case:'Case',
+    ev:[
+      { tag:'Mexican Market', q:'A new team member asks why we prioritize removing steps from the first Mi Clip payment when other apps require longer forms. What is the correct answer?', o:['Because we aim to replace physical payment terminals at Clip merchants.','Because in Mexico our main challenge is making everyday digital payments easier to reduce reliance on cash.','Because Mi Clip offers business loans only.'], c:1,
+        f:'In Mexico, cash still dominates daily purchases; Mi Clip offers a simple, reliable experience to pay from a mobile phone.' },
+      { tag:'The Flywheel Effect', q:'In a meeting, someone proposes running Merchant and Consumer completely separately. Why would this hurt our strategy?', o:['Because only merchants in China and Argentina accept Mi Clip.','Because we would lose the Flywheel effect: more Clip merchants make Mi Clip more useful for users, and more users using Mi Clip generate more sales for merchants.','Because consumers do not use Mi Clip at physical stores.'], c:1,
+        f:'Our merchant network in Mexico and digital wallet technology reinforce each other to grow the entire ecosystem.' },
+      { tag:'Global Collaboration (WOW)', q:'When collaborating across Mexico, China, and Argentina, what is an essential Ways of Working practice?', o:['Always waiting for a live meeting to share updates or questions.','Sending brief messages without context to save time.','Documenting agreements and full context in writing to support asynchronous work across time zones.'], c:2,
+        f:'Sharing full context in writing lets teammates in other time zones move forward clearly when their workday begins.' }
+    ],
+    kBubble:'Last step, <strong>{name}</strong>: your key takeaways and your action plan. Check what you will do and download it.',
+    kEyebrow:'Block 4.4 · Summary & Action Plan', kH:'Key takeaways & Your next step',
+    kTitle:'Key takeaways',
+    k:['Digitizing everyday payments reduces reliance on cash in Mexico.','Combining Clip\'s merchant network with Ant International\'s global expertise powers our Flywheel.','Asynchronous communication with full context connects Mexico, China, and Argentina.'],
+    nTitle:'Your next step', req:'Required', recm:'Recommended',
+    steps:[
+      { t:'Sign your annual Community Book.', r:1 },
+      { t:'Complete your mandatory compliance and cybersecurity courses.', r:1 },
+      { t:'Bookmark the Consumer Starter Kit as a quick reference guide.', r:0 },
+      { t:'Get ready for your Coffee Chat with Business Leaders at Month 1.', r:0 }
+    ],
+    dl:'⬇ Download my plan', dlName:'my-clip-action-plan.txt', dlHead:'My Action Plan · Onboarding Consumer Mi Clip',
+    win:'You did it!', kNeed:'Check the required steps to stamp', kCta:'Stamp my passport 🔏'
+  },
+  deb: [
+    { k:['Digitizing everyday payments reduces reliance on cash in Mexico.','In Mexico our competitor is cash: every flow must be faster and more trustworthy than paying in cash.','Combining Clip\'s merchant network with Ant International\'s global expertise powers our Flywheel.'] },
+    { k:['Mi Clip brings everyday buyers the same simplicity Merchant brings to businesses.','Consumers and Clip Merchants win within the same ecosystem.','Values show up in decisions: fewer steps for users and full context across regions.'] },
+    { k:['Four flows solve everyday needs: sign-up, funding, everyday payments, and transfers and services.','Each situation has its flow: paying in store, bills and top-ups, or transfers.','If paying digitally is faster than cash, people stay with Mi Clip.'] }
+  ],
+  done: {
+    bubble:'<strong>{name}</strong>, you completed all 4 stations. Officially, welcome to Consumer.',
+    gtitle:'Passport <span class="hl">complete</span>',
+    eyebrow:'Wrap-up · Onboarding Consumer', h:'You did it, {name}!',
+    lead:'Your 4 stamps, your score, and your full MX · CN · AR route.',
+    pass:'Passed', fail:'Needs review', min:'Minimum 80% first-try answers',
+    map:'Back to the map', again:'Try another Hub'
   },
   mx: {
     introBubble:'You know Mexico better than anyone, <strong>{name}</strong>. We will skip the context and go straight to <strong>the numbers that make Clip different</strong>.',
