@@ -183,6 +183,12 @@ es: {
     pSrc:'Fuente: curso <em>Live it México: Making ideas happen</em> (Clip).',
     pCta:'Al reto Mito vs. Realidad ➜'
   },
+  real: {
+    h:'Negocios y personas que ya usan Clip',
+    m:'Negocios Clip', c:'Usuarios Mi Clip',
+    caps:['Taquería con terminal Clip','Taquería familiar','Chocolatería que cobra con su teléfono','Cobro sin contacto en el teléfono','Cliente que paga con Mi Clip','Cashback por pagar con Mi Clip','Pagos en el mercado','Tap to Pay: la tarjeta en el celular'],
+    src:'Fotos de los canales de YouTube de Clip (@ClipMx y @MiClipMx). Validar los derechos de uso de imagen antes de publicar.'
+  },
   l2x: {
     vCta:'Dos Apps, Un Universo ➜',
     pills:['Control','Tranquilidad','Ubicuidad','Facilidad'],
@@ -621,6 +627,12 @@ en: {
     play:'Play', open:'Open on YouTube ↗',
     pSrc:'Source: <em>Live it México: Making ideas happen</em> course (Clip).',
     pCta:'To the Myth vs. Reality challenge ➜'
+  },
+  real: {
+    h:'Businesses and people already using Clip',
+    m:'Clip businesses', c:'Mi Clip users',
+    caps:['Taqueria with a Clip terminal','Family taqueria','Chocolate shop charging with its phone','Contactless payment on the phone','Customer paying with Mi Clip','Cashback for paying with Mi Clip','Payments at the market','Tap to Pay: the card on the phone'],
+    src:'Photos from Clip\'s YouTube channels (@ClipMx and @MiClipMx). Validate image rights before publishing.'
   },
   l2x: {
     vCta:'Two Apps, One Universe ➜',
