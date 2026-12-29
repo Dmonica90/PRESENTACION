@@ -275,7 +275,7 @@
     var vids = VIDEOS.map(function (id, i) {
       return '<figure class="vid"><div class="vid-frame" id="vf-' + i + '">' +
         '<button class="vid-play" data-vid="' + i + '" aria-label="' + t.play + ': ' + t.v[i].t + '" style="background-image:url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)"><span class="vid-btn">▶</span></button></div>' +
-        '<figcaption><b>' + t.v[i].t + '</b><a href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">' + t.open + '</a></figcaption></figure>';
+        '<figcaption><b>' + t.v[i].t + '</b><small>' + t.v[i].s + '</small><a href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">' + t.open + '</a></figcaption></figure>';
     }).join('');
     var clip = '<figure class="vid vid-todo"><div class="vid-frame"><div class="vid-ph"><img src="' + icon('ticket') + '" alt=""><span>' + t.clipS + '</span></div></div><figcaption><b>' + t.clip + '</b></figcaption></figure>';
     return stage(guide('side_question', t.bubble, t.gtitle), card(t.eyebrow, t.h,

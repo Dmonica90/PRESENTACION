@@ -140,7 +140,7 @@ es: {
     gtitle:'Contexto · <span class="hl">México en video</span>',
     eyebrow:'Lección 1 · Contexto México', h:'Así se paga en México',
     lead:'Dos videos cortos para entender el mercado donde opera Mi Clip.',
-    v:[ { t:'Video 1 · Contexto México', s:'YouTube' }, { t:'Video 2 · Contexto México', s:'YouTube' } ],
+    v:[ { t:'Clip | Hecho en México', s:'Secretaría de Economía' }, { t:'Ruta Clip del Taco: negocios con sabor a México', s:'Clip' } ],
     clip:'Video Clip · Contexto México', clipS:'Pendiente: archivo de Documentos / clip_art',
     play:'Reproducir', open:'Abrir en YouTube ↗', offline:'Si el video no carga aquí, ábrelo en YouTube.',
     cta:'Al reto Mito vs. Realidad ➜'
@@ -439,7 +439,7 @@ en: {
     gtitle:'Context · <span class="hl">Mexico on video</span>',
     eyebrow:'Lesson 1 · Mexico context', h:'How people pay in Mexico',
     lead:'Two short videos to understand the market where Mi Clip operates.',
-    v:[ { t:'Video 1 · Mexico context', s:'YouTube' }, { t:'Video 2 · Mexico context', s:'YouTube' } ],
+    v:[ { t:'Clip | Made in Mexico', s:'Mexico\'s Ministry of Economy' }, { t:'Clip Taco Route: businesses with a taste of Mexico', s:'Clip' } ],
     clip:'Clip video · Mexico context', clipS:'Pending: file from Documents / clip_art',
     play:'Play', open:'Open on YouTube ↗', offline:'If the video does not load here, open it on YouTube.',
     cta:'To the Myth vs. Reality challenge ➜'

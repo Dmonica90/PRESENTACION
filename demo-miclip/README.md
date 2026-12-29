@@ -25,7 +25,7 @@ Tiene toggle ES/EN, sonido opcional, botón ↺ para reiniciar y pills en el HUD
 ## Pendientes antes de producción
 - **Performance China:** reemplazar `[INSERTAR AQUÍ EL CONTENIDO OFICIAL DE PERFORMANCE PARA CHINA]`.
 - **Video de `Documentos/clip_art`:** hoy es un espacio reservado en la Estación 1 (China / Argentina). Hay que agregar el archivo en `assets/video/`.
-- **Videos de YouTube:** confirmar los títulos (hoy dicen "Video 1 / 2 · Contexto México") y que se puedan compartir.
+- **Videos de YouTube:** "Clip | Hecho en México" (Secretaría de Economía) y "Ruta Clip del Taco" (canal de Clip). Son públicos y se ven en un reproductor embebido sin cookies; confirmar que se pueden usar en el onboarding.
 - **Capturas de Mi Clip** (`assets/product/`): validar la autorización y que no muestren datos personales reales.
 - **Cifras:** llenar **[Dato de mercado por validar]** (% de pagos en efectivo) y revalidar las cifras de la ruta MX (800,000 negocios, 6 millones de puntos de venta, 1.99% + IVA, bono de $100).
 - Los textos de los Bloques 1.0–4.4 son literales del guion bilingüe.
