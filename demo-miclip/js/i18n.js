@@ -177,7 +177,7 @@ es: {
     flowH:'Por qué esto importa en Consumer',
     flow:'Cuando el mismo ecosistema que le da herramientas al negocio le ofrece soluciones a la persona, todo fluye mejor:',
     flowK:['El negocio cobra más fácil.','La persona paga más fácil.','Ambos se mantienen dentro del sistema formal.'],
-    vidH:'Una ruta por los negocios de México', vidStart:'▶ Para empezar',
+    vidH:'Una ruta por los negocios de México', vidStart:'▶ Para empezar', big:'⛶ Ver en pantalla completa', closeV:'Cerrar ✕',
     v:[ { t:'Clip | Hecho en México', s:'Secretaría de Economía' }, { t:'Ruta Clip del Taco: negocios con sabor a México', s:'Clip' } ],
     play:'Reproducir', open:'Abrir en YouTube ↗',
     pSrc:'Fuente: curso <em>Live it México: Making ideas happen</em> (Clip).',
@@ -219,6 +219,21 @@ es: {
         ko:'Esperar o enviar mensajes sin contexto retrasa al equipo en otros husos horarios y pone en riesgo la confianza. Comparte el contexto completo de inmediato y prioriza la protección de datos.' }
     ]
   },
+  game: {
+    ask:'Preguntar', askS:'{n} por hablar', askNone:'ya hablaste con todos',
+    travel:'Viajar', travelS:'a {place}', travelLock:'resuelve el caso', travelDone:'casos resueltos',
+    tool:'Resolver', toolLock:'habla primero', nb:'Libreta', nbS:'{n} notas', nbH:'Libreta de pistas', nbEmpty:'Aquí se anotan las pistas y lo que vas resolviendo.',
+    clock:'Hora', hours:'{n} h de jornada', caseN:'Caso {n} de {t}', log:'Bitácora', mentor:'C.L.I.P.',
+    talkTo:'Habla con <b>{who}</b>: tócalo en la escena (tiene una burbuja <b>•••</b>).',
+    clue:'Aún hay quien puede darte una pista. Cuando estés listo, abre <b>{tool}</b>.',
+    useTool:'Ya sabes qué necesita {who}. Abre <b>{tool}</b> en la barra de abajo para resolverlo.',
+    goNext:'¡Caso resuelto! Viaja a <b>{place}</b> para el siguiente.', nextHere:'¡Resuelto! Ayuda a la siguiente persona de la tienda.',
+    allDone:'¡Todos los casos resueltos! Revisa tu libreta y continúa.',
+    opened:'Caso abierto en {place}.', traveled:'Llegaste a {place}.', solvedLog:'Caso resuelto: {who}.', wrongLog:'Esa no era la opción. Revisa las pistas.',
+    open:'Abrir {tool}', close:'Cerrar', pick:'Elige tu respuesta', cont:'Continuar ➜', youAsk:'Tú', learned:'Anotado en tu libreta',
+    tools:{ phone:'Teléfono Mi Clip', dir:'Directorio de equipos', agenda:'Agenda', msg:'Mensaje', reply:'Responder' },
+    note:'Escenas ilustradas con IA. Las frases de los personajes son texto nuevo de ambientación, por validar.'
+  },
   l3: {
     gtitle:'Estación 3 · <span class="hl">Aplica</span>',
     tBubble:'Este es <strong>Mi Clip</strong>. Toca los <strong>4 puntos</strong> de la pantalla para recorrer sus flujos clave.',
@@ -255,7 +270,7 @@ es: {
     ],
     sBubble:'Bienvenido a la tiendita de <strong>Don Beto</strong>. Hay <strong>4 personas</strong> que necesitan ayuda: toca a cada una y resuelve su caso con el teléfono Mi Clip.',
     sDone:'<strong>¡Día resuelto!</strong> Usaste los flujos clave de Mi Clip donde la gente compra todos los días.',
-    sEyebrow:'Bloque 3 · La tiendita', sH:'Un día en la tienda de Don Beto',
+    place:'Tienda de Don Beto', sEyebrow:'Bloque 3 · La tiendita', sH:'Un día en la tienda de Don Beto',
     sHint:'👆 Toca a una persona (o a Don Beto) para ayudarle', sAll:'✔ Ya ayudaste a todos. Revisa tu libreta.',
     sPick:'> Elige en el teléfono el flujo de Mi Clip que lo resuelve_',
     clock:'Hora', times:['9:00 AM','11:00 AM','1:00 PM','3:00 PM','5:00 PM'], notebook:'Libreta de flujos', nbEmpty:'Aquí se anotan los flujos de Mi Clip que vas usando.',
@@ -266,6 +281,19 @@ es: {
   l4: {
     gtitle:'Estación 4 · <span class="hl">Valida y actúa</span>',
     wBubble:'Resuelve estos <strong>3 escenarios</strong> aplicando nuestra estructura regional y nuestros acuerdos de colaboración (<strong>Ways of Working</strong> o WOW).',
+    places:['Papelería La Esquina · cowork','Café El Andén','Taquería El Güero','Tienda de Don Beto'],
+    cast:{ lucia:['Lucía','Consumer México'], wei:['Wei','Consumer China'], vale:['Vale','Consumer Argentina'], pablo:['Pablo','People / PBP'], taquero:['Don Chuy','Taquero'], beto:['Don Beto','Tendero'] },
+    clues:{
+      c0wei:'En Consumer China nos enfocamos en el desarrollo de producto, la arquitectura tecnológica y la plataforma.',
+      c0pablo:'Yo te apoyo con integración, cultura, herramientas y desarrollo del equipo… pero la arquitectura no es lo mío.',
+      c1wei:'Mi jornada en China casi no coincide con la tuya: tenemos una ventana corta de traslape al día.',
+      c1lucia:'Las actualizaciones de rutina las puedo leer por escrito cuando empiece mi día.',
+      c2taquero:'¡Ya vamos a cerrar! Del otro lado del mundo apenas está empezando el día.',
+      c2wei:'Si me escribes con todo el contexto, lo resuelvo en cuanto empiece mi mañana, sin esperar una llamada.',
+      e0beto:'Aquí la mayoría todavía me paga en efectivo. Si pagar con el celular es fácil y rápido, la gente lo usa.',
+      e1taquero:'Desde que acepto Clip llegan más clientes que pagan con el celular, y yo vendo más.',
+      e2pablo:'Lo que documentas hoy, mañana lo lee otro equipo en otro huso horario.'
+    },
     wEyebrow:'Bloque 4.1 · Simulador', wH:'¿A quién acudes?',
     who:[
       { tag:'Estructura regional', q:'Necesitas validar la arquitectura tecnológica y capacidades globales de una nueva función de la billetera. ¿Con qué equipo trabajas este tema?', o:['Consumer México','Consumer China','People / PBP'], c:1,
@@ -524,7 +552,7 @@ en: {
     flowH:'Why this matters in Consumer',
     flow:'When the same ecosystem that gives tools to the business also offers solutions to the person, everything flows better:',
     flowK:['The business gets paid more easily.','The person pays more easily.','Both stay within the formal system.'],
-    vidH:'A tour of Mexican businesses', vidStart:'▶ To start',
+    vidH:'A tour of Mexican businesses', vidStart:'▶ To start', big:'⛶ Watch full screen', closeV:'Close ✕',
     v:[ { t:'Clip | Made in Mexico', s:'Mexico\'s Ministry of Economy' }, { t:'Clip Taco Route: businesses with a taste of Mexico', s:'Clip' } ],
     play:'Play', open:'Open on YouTube ↗',
     pSrc:'Source: <em>Live it México: Making ideas happen</em> course (Clip).',
@@ -566,6 +594,21 @@ en: {
         ko:'Waiting or sending messages without context delays teams in other time zones and puts trust at risk. Share full context right away and prioritize data protection.' }
     ]
   },
+  game: {
+    ask:'Ask around', askS:'{n} to talk to', askNone:'you talked to everyone',
+    travel:'Travel', travelS:'to {place}', travelLock:'solve the case', travelDone:'cases solved',
+    tool:'Solve', toolLock:'talk first', nb:'Notebook', nbS:'{n} notes', nbH:'Clue notebook', nbEmpty:'Your clues and solved cases are noted here.',
+    clock:'Time', hours:'{n} h left in the day', caseN:'Case {n} of {t}', log:'Log', mentor:'C.L.I.P.',
+    talkTo:'Talk to <b>{who}</b>: tap them in the scene (they have a <b>•••</b> bubble).',
+    clue:'Someone else can still give you a clue. When you are ready, open <b>{tool}</b>.',
+    useTool:'You know what {who} needs. Open <b>{tool}</b> in the bar below to solve it.',
+    goNext:'Case solved! Travel to <b>{place}</b> for the next one.', nextHere:'Solved! Help the next person in the store.',
+    allDone:'All cases solved! Check your notebook and continue.',
+    opened:'Case opened at {place}.', traveled:'You arrived at {place}.', solvedLog:'Case solved: {who}.', wrongLog:'That was not the option. Check the clues.',
+    open:'Open {tool}', close:'Close', pick:'Pick your answer', cont:'Continue ➜', youAsk:'You', learned:'Added to your notebook',
+    tools:{ phone:'Mi Clip phone', dir:'Team directory', agenda:'Calendar', msg:'Message', reply:'Reply' },
+    note:'Scenes illustrated with AI. Character lines are new ambient text, to be validated.'
+  },
   l3: {
     gtitle:'Station 3 · <span class="hl">Apply</span>',
     tBubble:'This is <strong>Mi Clip</strong>. Tap the <strong>4 points</strong> on the screen to explore its core flows.',
@@ -602,7 +645,7 @@ en: {
     ],
     sBubble:'Welcome to <strong>Don Beto</strong>\'s corner store. <strong>4 people</strong> need help: tap each one and solve their case with the Mi Clip phone.',
     sDone:'<strong>Day solved!</strong> You used Mi Clip\'s key flows where people shop every day.',
-    sEyebrow:'Block 3 · The corner store', sH:'A day at Don Beto\'s store',
+    place:'Don Beto\'s store', sEyebrow:'Block 3 · The corner store', sH:'A day at Don Beto\'s store',
     sHint:'👆 Tap a person (or Don Beto) to help them', sAll:'✔ You helped everyone. Check your notebook.',
     sPick:'> Choose the Mi Clip flow that solves it on the phone_',
     clock:'Time', times:['9:00 AM','11:00 AM','1:00 PM','3:00 PM','5:00 PM'], notebook:'Flow notebook', nbEmpty:'The Mi Clip flows you use are noted here.',
@@ -613,6 +656,19 @@ en: {
   l4: {
     gtitle:'Station 4 · <span class="hl">Validate & act</span>',
     wBubble:'Solve these <strong>3 scenarios</strong> using our regional structure and our <strong>Ways of Working</strong> (WOW) agreements.',
+    places:['La Esquina stationery · cowork','El Andén café','El Güero taquería','Don Beto\'s store'],
+    cast:{ lucia:['Lucía','Consumer Mexico'], wei:['Wei','Consumer China'], vale:['Vale','Consumer Argentina'], pablo:['Pablo','People / PBP'], taquero:['Don Chuy','Taco cook'], beto:['Don Beto','Shopkeeper'] },
+    clues:{
+      c0wei:'At Consumer China we focus on product development, technology architecture and the platform.',
+      c0pablo:'I support you with integration, culture, tools and team development… but architecture is not my thing.',
+      c1wei:'My day in China barely overlaps with yours: we have a short overlap window each day.',
+      c1lucia:'I can read routine updates in writing when my day starts.',
+      c2taquero:'We are about to close! On the other side of the world the day is just starting.',
+      c2wei:'If you write to me with the full context, I solve it as soon as my morning starts, without waiting for a call.',
+      e0beto:'Most people here still pay me in cash. If paying with the phone is easy and fast, people use it.',
+      e1taquero:'Since I accept Clip, more customers come who pay with their phone, and I sell more.',
+      e2pablo:'What you document today is read tomorrow by another team in another time zone.'
+    },
     wEyebrow:'Block 4.1 · Simulator', wH:'Who do you go to?',
     who:[
       { tag:'Regional Structure', q:'You need to validate the tech architecture and global platform capabilities for a new wallet feature. Which team do you work with?', o:['Consumer Mexico','Consumer China','People / PBP'], c:1,
