@@ -10,7 +10,7 @@
   var VIDEOS = ['fUKoPcL42QU', 'A4Xu2r4VNpU'];
 
   function blocks() {
-    return { myth: { i: 0, ans: [] }, fric: { seen: [], open: null, q: null },
+    return { prof: { seen: [], open: null }, myth: { i: 0, ans: [] }, fric: { seen: [], open: null, q: null },
       fly: { placed: {}, sel: null, tried: {} }, mxq: { i: 0, ans: [] },
       cls: { placed: {}, sel: null, tried: {} }, dil: { i: 0, ans: [] },
       tour: { seen: [], open: null, pay: -1 }, mis: { i: 0, tries: [], solved: [] },
@@ -37,7 +37,7 @@
 
   /* Pasos de cada estación (L1 se adapta al Hub) */
   function steps(st) {
-    if (st === 0) return S.hub === 'mx' ? ['mxIntro', 'mxStats', 'mxQuiz', 'flywheel', 'debrief'] : ['intro', 'video', 'myth', 'friction', 'flywheel', 'debrief'];
+    if (st === 0) return S.hub === 'mx' ? ['mxIntro', 'mxStats', 'mxQuiz', 'flywheel', 'debrief'] : ['intro', 'mxData', 'mxClip', 'myth', 'friction', 'flywheel', 'debrief'];
     if (st === 1) return ['l2Value', 'l2Sort', 'l2Dil', 'debrief'];
     if (st === 2) return ['l3Tour', 'l3Mis', 'debrief'];
     return ['l4Who', 'l4Perf', 'l4Eval', 'l4Plan'];
@@ -270,16 +270,38 @@
       '<button class="btn btn-primary btn-block" data-next>' + t.cta + '</button>'));
   };
 
-  V.video = function () {
-    var t = L().video;
-    var vids = VIDEOS.map(function (id, i) {
+  function ytVids(t) {
+    return VIDEOS.map(function (id, i) {
       return '<figure class="vid"><div class="vid-frame" id="vf-' + i + '">' +
         '<button class="vid-play" data-vid="' + i + '" aria-label="' + t.play + ': ' + t.v[i].t + '" style="background-image:url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)"><span class="vid-btn">▶</span></button></div>' +
         '<figcaption><b>' + t.v[i].t + '</b><small>' + t.v[i].s + '</small><a href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">' + t.open + '</a></figcaption></figure>';
     }).join('');
-    var clip = '<figure class="vid vid-todo"><div class="vid-frame"><div class="vid-ph"><img src="' + icon('ticket') + '" alt=""><span>' + t.clipS + '</span></div></div><figcaption><b>' + t.clip + '</b></figcaption></figure>';
-    return stage(guide('side_question', t.bubble, t.gtitle), card(t.eyebrow, t.h,
-      '<p class="lead">' + t.lead + '</p><div class="vids">' + vids + clip + '</div><p class="src">' + t.offline + '</p>' + foot(t.cta)), true);
+  }
+  V.mxData = function () {
+    var t = L().ctx;
+    var stats = '<div class="stat hero"><img src="' + icon('pago_efectivo') + '" alt=""><div><div class="v">' + t.hero.v + '</div><p>' + t.hero.p + '</p></div></div>' +
+      t.s.map(function (x) { return '<div class="stat"><img src="' + icon(x.i) + '" alt=""><div><div class="v">' + x.v + '</div><p>' + x.p + '</p></div></div>'; }).join('');
+    var why = t.why.map(function (w) { return '<div class="why"><img src="' + icon(w.i) + '" alt=""><div><b>' + w.h + '</b><p>' + w.p + '</p></div></div>'; }).join('');
+    return stage(guide('side_question', t.dBubble, t.dGtitle), card(t.dEyebrow, t.dH,
+      '<p class="lead">' + t.dLead + '</p><div class="stats">' + stats + '</div><p class="src">' + t.src + '</p>' +
+      '<h3 class="sub-h">' + t.whyH + '</h3><div class="whys">' + why + '</div>' + foot(t.dCta)), true);
+  };
+  V.mxClip = function () {
+    var t = L().ctx, P = S.b.prof, all = P.seen.length === t.prof.length;
+    var cards = t.prof.map(function (p, i) {
+      var open = P.open === i, seen = P.seen.indexOf(i) > -1;
+      return '<button class="prof' + (open ? ' open' : '') + (seen ? ' seen' : '') + '" data-prof="' + i + '" aria-expanded="' + open + '" style="--pc:' + p.c + '"><span class="prof-n">' + (seen ? '✓ ' : '+ ') + p.n + '</span></button>';
+    }).join('');
+    var det = P.open === null ? '<div class="prof-det hint"><p>' + t.profHint + '</p></div>' :
+      '<div class="prof-det" style="--pc:' + t.prof[P.open].c + '"><h4>' + t.prof[P.open].n + '</h4><dl>' +
+      t.prof[P.open].d.map(function (d, k) { return '<dt>' + t.lab[k] + '</dt><dd>' + d + '</dd>'; }).join('') + '</dl></div>';
+    var flow = all ? '<div class="flow-box"><b>' + t.flowH + '</b><p>' + t.flow + '</p><ul>' + t.flowK.map(function (k) { return '<li>' + k + '</li>'; }).join('') + '</ul></div>' : '';
+    return stage(guide(all ? 'side_happy' : 'front_normal', all ? t.pBubbleDone : t.pBubble, t.pGtitle), card(t.pEyebrow, t.pH,
+      '<p class="lead">' + t.pLead + '</p><div class="value-pills offer">' + t.offer.map(function (o) { return '<span>' + o + '</span>'; }).join('') + '</div>' +
+      '<h3 class="sub-h">' + t.profH + ' <small class="prof-count">' + P.seen.length + '/' + t.prof.length + ' ' + t.profOf + '</small></h3>' +
+      '<div class="profs">' + cards + '</div>' + det + flow +
+      '<h3 class="sub-h">' + t.vidH + '</h3><div class="vids two">' + ytVids(t) + '</div><p class="src">' + t.pSrc + '</p>' +
+      foot(t.pCta, 'data-next' + (all ? '' : ' disabled'))), true);
   };
 
   V.myth = function () {
@@ -385,7 +407,7 @@
       t.s.map(function (s) {
         return '<div class="stat"><img src="' + icon(s.i) + '" alt=""><div><div class="v"><span data-count="' + esc(s.v) + '">' + esc(s.v) + '</span>' + (s.u ? '<small>' + s.u + '</small>' : '') + '</div><p>' + s.p + '</p></div></div>';
       }).join('') +
-      t.todo.map(function (s) { return '<div class="stat todo"><div><div class="v">' + s.v + '</div><p>' + s.p + '</p></div></div>'; }).join('');
+      t.todo.map(function (s) { var todo = s.v.charAt(0) === '['; return '<div class="stat' + (todo ? ' todo' : '') + '">' + (todo ? '' : '<img src="' + icon('pago_efectivo') + '" alt="">') + '<div><div class="v">' + s.v + '</div><p>' + s.p + '</p></div></div>'; }).join('');
     return stage(guide('side_happy', t.statsBubble, t.statsGtitle), card(t.statsEyebrow, t.statsH,
       '<div class="stats">' + stats + '</div><p class="src">' + t.src + '</p>' + foot(t.statsCta)), true);
   };
@@ -604,6 +626,9 @@
       var t = L().myth, i = S.b.myth.i, ok = d.myth === t.cards[i].a;
       S.b.myth.ans[i] = d.myth; award(ok, true); render(); bump(); announce(ok ? t.ok : t.ko); return;
     }
+    if (d.prof !== undefined) {
+      var pk = +d.prof, P0 = S.b.prof; P0.open = pk; if (P0.seen.indexOf(pk) < 0) { P0.seen.push(pk); if (P0.seen.length === L().ctx.prof.length) sfx.win ? sfx.win() : sfx.ok(); else sfx.click(); } else sfx.click(); save(); render(); return;
+    }
     if (d.spot !== undefined) {
       var k = +d.spot, F0 = S.b.fric; F0.open = k; if (F0.seen.indexOf(k) < 0) F0.seen.push(k); sfx.click(); save(); render(); return;
     }
@@ -641,7 +666,7 @@
     }
     if (d.vid !== undefined) {
       var id = VIDEOS[+d.vid], fr = document.getElementById('vf-' + d.vid);
-      fr.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="' + L().video.v[+d.vid].t + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      fr.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="' + L().ctx.v[+d.vid].t + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
     }
   });
   document.addEventListener('keydown', function (e) {

@@ -135,15 +135,48 @@ es: {
     legend:'Toca una estación para entrar', rec:'Recomendada', play:'En juego', done:'Sellada', replay:'Repetir',
     complete:'Ver mi pasaporte completo 🏆', stampsOf:'sellos'
   },
-  video: {
-    bubble:'Antes del reto: si te unes desde <strong>China o Argentina</strong>, mira cómo se vive el pago en México. Este contexto es la base de todo Consumer.',
-    gtitle:'Contexto · <span class="hl">México en video</span>',
-    eyebrow:'Lección 1 · Contexto México', h:'Así se paga en México',
-    lead:'Dos videos cortos para entender el mercado donde opera Mi Clip.',
+  ctx: {
+    src:'Fuente: INEGI, Encuesta Nacional de Inclusión Financiera 2024 (mar 2025), citada en el curso <em>Live it México: Making ideas happen</em>.',
+    dBubble:'Si te unes desde <strong>China o Argentina</strong>, empieza aquí: así se paga realmente en México. Son datos oficiales que usamos en el curso <em>Live it México</em>.',
+    dGtitle:'Contexto · <span class="hl">Así se paga en México</span>',
+    dEyebrow:'Lección 1 · Contexto México', dH:'Aunque parezca que en todos lados aceptan tarjeta, los datos cuentan otra historia…',
+    dLead:'México es una de las economías más grandes de Latinoamérica; sin embargo, a pesar de los avances en inclusión financiera, la mayoría de los pequeños negocios continúan fuera del sistema financiero formal. <strong>Los pagos digitales crecen, pero millones de negocios siguen dependiendo casi por completo del efectivo.</strong>',
+    hero:{ v:'85%', p:'de las compras menores a $500 MXN (25 USD) se pagan en efectivo (vs 90% en 2021).' },
+    s:[
+      { v:'10%', p:'de esas compras se pagan con tarjeta presente (vs 7% en 2021).', i:'terminal_pos' },
+      { v:'4%', p:'se pagan con transferencia electrónica (vs 2% en 2021).', i:'nfc_tap' },
+      { v:'14%', p:'de los 10 a 12 millones de comerciantes formales e informales acepta tarjetas.', i:'tienda' },
+      { v:'60%', p:'de los negocios en México no tiene ningún nivel de bancarización.', i:'caja_registradora' }
+    ],
+    whyH:'¿Por qué sigue ganando el efectivo?',
+    why:[
+      { h:'Efectivo = control', p:'Para muchísima gente, tener el dinero en la mano sigue siendo sinónimo de seguridad y control, más que verlo en una app o una cuenta.', i:'pago_efectivo' },
+      { h:'Emprender cuesta', p:'El Banco Mundial estima que abrir un negocio puede tomar más de 8 días naturales, sin contar conseguir terminal (con contrato y renta mensual), abrir cuenta y entender comisiones. Por eso muchas personas no priorizan abrir una cuenta bancaria o darse de alta fiscalmente.', i:'calendario' },
+      { h:'Pero quieren cambiar', p:'Las personas ya están dispuestas a cambiar cómo pagan, siempre que sea <strong>fácil, seguro y aceptado</strong> en muchos lugares.', i:'qr' }
+    ],
+    dCta:'¿Y cómo responde Clip? ➜',
+    pBubble:'Clip es una fintech <strong>mexicana</strong>. Conoce los <strong>4 perfiles de comercios</strong> donde tus usuarios van a pagar: toca cada uno para continuar.',
+    pBubbleDone:'<strong>¡Perfiles completos!</strong> Cuando el comercio y la persona usan el mismo ecosistema, todo fluye mejor.',
+    pGtitle:'Contexto · <span class="hl">Clip en México</span>',
+    pEyebrow:'Lección 1 · Contexto México', pH:'¿Cómo responde Clip a los retos de México?',
+    pLead:'Clip es una Fintech mexicana para negocios del país, certificada como <strong>“Hecho en México”</strong> por la Secretaría de Economía. Mientras el mercado está lleno de opciones monoproducto, Clip tomó una decisión distinta: <strong>ser el ecosistema financiero líder para el comercio en México</strong>, consolidando software, pagos y servicios financieros en un solo lugar.',
+    offer:['Hardware','Servicios financieros','Pagos digitales','Software'],
+    profH:'Los 4 perfiles de merchants', profHint:'Toca los 4 perfiles para continuar', profOf:'perfiles vistos',
+    lab:['Perfil','Industria','Tecnología'],
+    prof:[
+      { n:'Digital Pros', c:'#F28C28', d:['Edad promedio de 36 años.','Alimentos y bebidas, servicios profesionales y de salud.','Valoran mucho la tecnología: compran en línea y usan apps y medios de pago bancarios.'] },
+      { n:'Influencers comerciales', c:'#C2185B', d:['Jóvenes, con un promedio de 36 años.','Alimentos y bebidas, ropa y accesorios, belleza y cuidado personal.','La tecnología es muy importante en su vida; muy alto uso de redes sociales.'] },
+      { n:'Negocios de barrio', c:'#5B7FA6', d:['Más mujeres (55%) que hombres (45%).','Alimentos y bebidas, ropa, accesorios, abarrotes y misceláneas.','No ven la tecnología como algo importante y no se sienten cómodos con ella.'] },
+      { n:'Comerciantes consolidados', c:'#E8380D', d:['6 de cada 10 son hombres.','Alimentos y bebidas, servicios profesionales y de salud.','No usan redes sociales; solo el 10% prefiere comprar en línea.'] }
+    ],
+    flowH:'Por qué esto importa en Consumer',
+    flow:'Cuando el mismo ecosistema que le da herramientas al negocio le ofrece soluciones a la persona, todo fluye mejor:',
+    flowK:['El negocio cobra más fácil.','La persona paga más fácil.','Ambos se mantienen dentro del sistema formal.'],
+    vidH:'Para ver más',
     v:[ { t:'Clip | Hecho en México', s:'Secretaría de Economía' }, { t:'Ruta Clip del Taco: negocios con sabor a México', s:'Clip' } ],
-    clip:'Video Clip · Contexto México', clipS:'Pendiente: archivo de Documentos / clip_art',
-    play:'Reproducir', open:'Abrir en YouTube ↗', offline:'Si el video no carga aquí, ábrelo en YouTube.',
-    cta:'Al reto Mito vs. Realidad ➜'
+    play:'Reproducir', open:'Abrir en YouTube ↗',
+    pSrc:'Fuente: curso <em>Live it México: Making ideas happen</em> (Clip).',
+    pCta:'Al reto Mito vs. Realidad ➜'
   },
   l2: {
     gtitle:'Estación 2 · <span class="hl">Comprende</span>',
@@ -287,8 +320,8 @@ es: {
       { v:'1.99%', u:'+ IVA', p:'tasa preferencial para el comercio al cobrar con Mi Clip.', i:'billete' },
       { v:'$100', u:'MXN', p:'Bono de Bienvenida para nuevos usuarios de Mi Clip.', i:'cartera' }
     ],
-    todo:[ { v:'[Dato de mercado por validar]', p:'% de compras diarias que todavía se pagan en efectivo en México.' } ],
-    src:'Fuente: material “Training Pagos con Mi Clip”. Validar vigencia de cifras antes de publicar.',
+    todo:[ { v:'85%', p:'de las compras menores a $500 MXN se pagan en efectivo (INEGI, ENIF 2024).' } ],
+    src:'Fuentes: material “Training Pagos con Mi Clip” y, para el % en efectivo, INEGI · ENIF 2024 (curso <em>Live it México</em>). Validar vigencia de cifras antes de publicar.',
     statsCta:'Al reto relámpago ⚡',
     quizBubble:'<strong>Reto relámpago:</strong> 3 preguntas, sin ver el tablero. Acierto <strong>+50</strong>, error <strong>−15</strong>.',
     quizGtitle:'Reto · <span class="hl">¿Cuál es la cifra?</span>',
@@ -434,15 +467,48 @@ en: {
     legend:'Tap a station to enter', rec:'Recommended', play:'In play', done:'Stamped', replay:'Replay',
     complete:'See my complete passport 🏆', stampsOf:'stamps'
   },
-  video: {
-    bubble:'Before the challenge: if you are joining from <strong>China or Argentina</strong>, see how people pay in Mexico. This context is the foundation of Consumer.',
-    gtitle:'Context · <span class="hl">Mexico on video</span>',
-    eyebrow:'Lesson 1 · Mexico context', h:'How people pay in Mexico',
-    lead:'Two short videos to understand the market where Mi Clip operates.',
+  ctx: {
+    src:'Source: INEGI, National Financial Inclusion Survey 2024 (Mar 2025), as cited in the course <em>Live it México: Making ideas happen</em>.',
+    dBubble:'If you\'re joining from <strong>China or Argentina</strong>, start here: this is how people really pay in Mexico. These are the official figures we use in the <em>Live it México</em> course.',
+    dGtitle:'Context · <span class="hl">How Mexico pays</span>',
+    dEyebrow:'Lesson 1 · Mexico context', dH:'It may look like cards are accepted everywhere, but the data tells another story…',
+    dLead:'Mexico is one of the largest economies in Latin America; yet, despite progress in financial inclusion, most small businesses remain outside the formal financial system. <strong>Digital payments are growing, but millions of businesses still depend almost entirely on cash.</strong>',
+    hero:{ v:'85%', p:'of purchases under $500 MXN (25 USD) are paid in cash (vs 90% in 2021).' },
+    s:[
+      { v:'10%', p:'of those purchases are paid with a card present (vs 7% in 2021).', i:'terminal_pos' },
+      { v:'4%', p:'are paid by electronic transfer (vs 2% in 2021).', i:'nfc_tap' },
+      { v:'14%', p:'of the 10 to 12 million formal and informal merchants accept cards.', i:'tienda' },
+      { v:'60%', p:'of businesses in Mexico have no level of banking at all.', i:'caja_registradora' }
+    ],
+    whyH:'Why does cash keep winning?',
+    why:[
+      { h:'Cash = control', p:'For a great many people, holding money in their hand still means security and control, more than seeing it in an app or an account.', i:'pago_efectivo' },
+      { h:'Starting a business is costly', p:'The World Bank estimates that opening a business can take more than 8 calendar days, not counting getting a terminal (with a contract and monthly rent), opening an account and understanding fees. That is why many people don\'t prioritize opening a bank account or registering for taxes.', i:'calendario' },
+      { h:'But they want to change', p:'People are already willing to change how they pay, as long as it is <strong>easy, safe and accepted</strong> in many places.', i:'qr' }
+    ],
+    dCta:'So how does Clip respond? ➜',
+    pBubble:'Clip is a <strong>Mexican</strong> fintech. Meet the <strong>4 merchant profiles</strong> where your users will pay: tap each one to continue.',
+    pBubbleDone:'<strong>All profiles seen!</strong> When the merchant and the person use the same ecosystem, everything flows better.',
+    pGtitle:'Context · <span class="hl">Clip in Mexico</span>',
+    pEyebrow:'Lesson 1 · Mexico context', pH:'How does Clip respond to Mexico\'s challenges?',
+    pLead:'Clip is a Mexican fintech for the country\'s businesses, certified <strong>“Made in Mexico”</strong> by the Ministry of Economy. While the market is full of single-product options, Clip made a different choice: <strong>to be the leading financial ecosystem for commerce in Mexico</strong>, bringing software, payments and financial services together in one place.',
+    offer:['Hardware','Financial services','Digital payments','Software'],
+    profH:'The 4 merchant profiles', profHint:'Tap all 4 profiles to continue', profOf:'profiles seen',
+    lab:['Profile','Industry','Technology'],
+    prof:[
+      { n:'Digital Pros', c:'#F28C28', d:['Average age of 36.','Food and beverage, professional and health services.','They value technology highly: they shop online and use apps and bank payment methods.'] },
+      { n:'Commercial Influencers', c:'#C2185B', d:['Young people, averaging 36 years old.','Food and beverage, clothing and accessories, beauty and personal care.','Technology is very important in their lives; very high social media use.'] },
+      { n:'Neighborhood Businesses', c:'#5B7FA6', d:['More women (55%) than men (45%).','Food and beverage, clothing, accessories, groceries and convenience goods.','They don\'t see technology as important and don\'t feel comfortable with it.'] },
+      { n:'Established Merchants', c:'#E8380D', d:['6 out of 10 are men.','Food and beverage, professional and health services.','They don\'t use social media; only 10% prefer shopping online.'] }
+    ],
+    flowH:'Why this matters in Consumer',
+    flow:'When the same ecosystem that gives tools to the business also offers solutions to the person, everything flows better:',
+    flowK:['The business gets paid more easily.','The person pays more easily.','Both stay within the formal system.'],
+    vidH:'Watch more',
     v:[ { t:'Clip | Made in Mexico', s:'Mexico\'s Ministry of Economy' }, { t:'Clip Taco Route: businesses with a taste of Mexico', s:'Clip' } ],
-    clip:'Clip video · Mexico context', clipS:'Pending: file from Documents / clip_art',
-    play:'Play', open:'Open on YouTube ↗', offline:'If the video does not load here, open it on YouTube.',
-    cta:'To the Myth vs. Reality challenge ➜'
+    play:'Play', open:'Open on YouTube ↗',
+    pSrc:'Source: <em>Live it México: Making ideas happen</em> course (Clip).',
+    pCta:'To the Myth vs. Reality challenge ➜'
   },
   l2: {
     gtitle:'Station 2 · <span class="hl">Understand</span>',
@@ -586,8 +652,8 @@ en: {
       { v:'1.99%', u:'+ VAT', p:'preferential rate for merchants when charging with Mi Clip.', i:'billete' },
       { v:'$100', u:'MXN', p:'Welcome Bonus for new Mi Clip users.', i:'cartera' }
     ],
-    todo:[ { v:'[Market data to be validated]', p:'% of daily purchases still paid in cash in Mexico.' } ],
-    src:'Source: “Training Pagos con Mi Clip” material. Validate figures before publishing.',
+    todo:[ { v:'85%', p:'of purchases under $500 MXN are paid in cash (INEGI, ENIF 2024).' } ],
+    src:'Sources: “Training Pagos con Mi Clip” material and, for the cash %, INEGI · ENIF 2024 (<em>Live it México</em> course). Validate figures before publishing.',
     statsCta:'To the lightning challenge ⚡',
     quizBubble:'<strong>Lightning challenge:</strong> 3 questions, no peeking at the board. Correct <strong>+50</strong>, wrong <strong>−15</strong>.',
     quizGtitle:'Challenge · <span class="hl">What is the number?</span>',

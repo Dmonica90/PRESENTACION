@@ -13,7 +13,7 @@ Abre `index.html` con doble clic en Chrome, Edge o Safari. No necesitas instalar
    - se dibuja el tramo de ruta.
 3. Estaciones:
    - **1 · Mercado MX (Conecta):**
-     - *China / Argentina:* Apertura → Video "Así se paga en México" → Mito vs. Realidad → Mapa de fricción → Flywheel.
+     - *China / Argentina:* Apertura → "Así se paga en México" (cifras INEGI) → "¿Cómo responde Clip?" (4 perfiles de merchants y videos) → Mito vs. Realidad → Mapa de fricción → Flywheel.
      - *México, ruta Express:* Clip en números → Reto de cifras → Flywheel.
    - **2 · Valores Clip (Comprende):** Propuesta de valor → Clasificador Consumidor / Comercio → 2 dilemas de cultura.
    - **3 · Mi Clip en acción (Aplica):** Simulador de Mi Clip con capturas reales. Tiene 4 hotspots y el flujo real de pago paso a paso, seguidos de 3 misiones en la calle (Sofía, Carlos, Ana).
@@ -24,8 +24,8 @@ Tiene toggle ES/EN, sonido opcional, botón ↺ para reiniciar y pills en el HUD
 
 ## Pendientes antes de producción
 - **Performance China:** reemplazar `[INSERTAR AQUÍ EL CONTENIDO OFICIAL DE PERFORMANCE PARA CHINA]`.
-- **Video de `Documentos/clip_art`:** hoy es un espacio reservado en la Estación 1 (China / Argentina). Hay que agregar el archivo en `assets/video/`.
+- **Contexto México (China / Argentina):** sale del curso *Live it México* (ver `docs/contexto-mexico-video.md`). Confirmar que se puede usar y la cifra de comercios Clip (780K en el curso vs 800,000 en la ruta MX).
 - **Videos de YouTube:** "Clip | Hecho en México" (Secretaría de Economía) y "Ruta Clip del Taco" (canal de Clip). Son públicos y se ven en un reproductor embebido sin cookies; confirmar que se pueden usar en el onboarding.
 - **Capturas de Mi Clip** (`assets/product/`): validar la autorización y que no muestren datos personales reales.
-- **Cifras:** llenar **[Dato de mercado por validar]** (% de pagos en efectivo) y revalidar las cifras de la ruta MX (800,000 negocios, 6 millones de puntos de venta, 1.99% + IVA, bono de $100).
+- **Cifras:** el % en efectivo ya usa INEGI · ENIF 2024 (85% de compras menores a $500 MXN). Revalidar las cifras de la ruta MX (800,000 negocios, 6 millones de puntos de venta, 1.99% + IVA, bono de $100).
 - Los textos de los Bloques 1.0–4.4 son literales del guion bilingüe.
