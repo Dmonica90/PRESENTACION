@@ -428,7 +428,7 @@
     return stage(guide('front_happy', t.vBubble, t.gtitle), card(t.vEyebrow, t.vH,
       '<div class="value"><img src="' + A + 'logos/logo_mi_clip.png" alt="Mi Clip"><p>' + t.value + '</p></div>' +
       '<div class="value-pills"><span><img src="' + icon('nfc_tap') + '" alt="">' + (S.lang === 'es' ? 'Pagar' : 'Pay') + '</span><span><img src="' + icon('cartera') + '" alt="">' + (S.lang === 'es' ? 'Transferir' : 'Transfer') + '</span><span><img src="' + icon('calendario') + '" alt="">' + (S.lang === 'es' ? 'Recargas' : 'Top-ups') + '</span><span><img src="' + icon('ticket') + '" alt="">' + (S.lang === 'es' ? 'Servicios' : 'Bills') + '</span></div>' +
-      (ext() ? xValue() : '') +
+      (ext() ? xValue() : '') + realStrip() +
       foot(ext() ? L().l2x.vCta : t.vCta)), true);
   };
   /* ═══ Estación 2 ampliada (CN / AR): producto completo del Innovation Lab ═══ */
@@ -444,11 +444,18 @@
       '<div class="x-pills">' + x.pills.map(function (p, i) { return '<span class="' + (i % 2 ? 'c' : 'm') + '"><img src="' + icon(pi[i]) + '" alt="">' + p + '</span>'; }).join('') + '</div>' +
       '<div class="x-stats">' + x.stats.map(function (s) { return '<div><b>' + s[0] + '</b><small>' + s[1] + '</small></div>'; }).join('') + '</div>';
   }
+  var REAL = ['clip_taqueria_terminal', 'clip_tacos', 'clip_chocolateria', 'clip_pizzeria', 'clip_cliente_tacos', 'clip_clienta_cashback', 'clip_clienta_mercado', 'clip_tap'];
+  function realStrip() {
+    var r = L().real;
+    function fig(i) { return '<figure><img src="' + photo(REAL[i]) + '" alt="' + r.caps[i] + '" loading="lazy"><figcaption>' + r.caps[i] + '</figcaption></figure>'; }
+    return '<h3 class="sub-h">' + r.h + '</h3><div class="real-strip"><p class="real-lbl m">' + r.m + '</p><div class="real-row">' + [0, 1, 2, 3].map(fig).join('') + '</div>' +
+      '<p class="real-lbl c">' + r.c + '</p><div class="real-row">' + [4, 5, 6, 7].map(fig).join('') + '</div></div><p class="src">' + r.src + '</p>';
+  }
   function xSrc() { return '<p class="src">' + L().l2x.src + '</p>'; }
   V.l2Eco = function () {
     var t = L().l2, x = L().l2x;
     function panel(side, logo, img, title, desc, items) {
-      return '<div class="x-eco x-' + side + '"><div class="x-eco-h"><img class="x-logo" src="' + A + 'logos/' + logo + '" alt=""><b>' + title + '</b></div>' +
+      return '<div class="x-eco x-' + side + '"><div class="x-eco-ph" style="background-image:url(' + photo(side === 'c' ? 'clip_cliente_tacos' : 'clip_taqueria_terminal') + ')"></div><div class="x-eco-h"><img class="x-logo" src="' + A + 'logos/' + logo + '" alt=""><b>' + title + '</b></div>' +
         '<div class="x-eco-b">' + (side === 'c' ? '<div class="phone mini x-eco-phone"><div class="phone-screen"><img src="' + img + '" alt=""></div></div>' : '<img class="x-eco-img" src="' + img + '" alt="">') + '<div><p>' + desc + '</p><ul>' + items.map(function (it) { return '<li>' + it + '</li>'; }).join('') + '</ul></div></div></div>';
     }
     return stage(guide('side_question', x.eBubble, t.gtitle), card(x.eEyebrow, x.eH,
